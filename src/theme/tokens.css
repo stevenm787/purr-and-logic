@@ -127,16 +127,90 @@ dialog[open] {
   96% { transform: scale(0.98, 1.04) rotate(2deg); }
 }
 
+@keyframes cat-swap-slide {
+  0% { transform: translate3d(var(--swap-x, 0%), var(--swap-y, 0%), 0) scale(1.06); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
 @keyframes cat-match-pop {
-  0% { transform: scale(1); opacity: 1; }
-  45% { transform: scale(1.22); opacity: 0.95; }
-  100% { transform: scale(0.25); opacity: 0; }
+  0% { transform: scale(1) rotate(0deg); opacity: 1; }
+  34% { transform: scale(1.26) rotate(-6deg); opacity: 1; }
+  60% { transform: scale(1.12) rotate(5deg); opacity: 0.92; }
+  100% { transform: scale(0.16) rotate(14deg); opacity: 0; }
+}
+
+@keyframes cat-cell-ignite {
+  0% { transform: scale(0.88); opacity: 0; }
+  32% { transform: scale(1.06); opacity: 0.85; }
+  100% { transform: scale(0.95); opacity: 0; }
+}
+
+@keyframes match-shockwave {
+  0% { transform: translate3d(-50%, -50%, 0) scale(0.3); opacity: 0.95; }
+  100% { transform: translate3d(-50%, -50%, 0) scale(1.75); opacity: 0; }
+}
+
+@keyframes match-particle-burst {
+  0% {
+    transform: translate3d(-50%, -50%, 0) scale(0.2) rotate(0deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px)), 0) scale(0.15) rotate(var(--rot, 120deg));
+    opacity: 0;
+  }
+}
+
+@keyframes match-beam-flash-h {
+  0% { transform: translateY(-50%) scaleX(0.25); opacity: 0; }
+  28% { transform: translateY(-50%) scaleX(1.04); opacity: 0.95; }
+  100% { transform: translateY(-50%) scaleX(1); opacity: 0; }
+}
+
+@keyframes match-beam-flash-v {
+  0% { transform: translateX(-50%) scaleY(0.25); opacity: 0; }
+  28% { transform: translateX(-50%) scaleY(1.04); opacity: 0.95; }
+  100% { transform: translateX(-50%) scaleY(1); opacity: 0; }
+}
+
+@keyframes powerup-forge-ring {
+  0% { transform: translate3d(-50%, -50%, 0) scale(0.2) rotate(0deg); opacity: 1; }
+  100% { transform: translate3d(-50%, -50%, 0) scale(1.5) rotate(90deg); opacity: 0; }
+}
+
+@keyframes powerup-spawn-pop {
+  0% { transform: scale(0.4); opacity: 0.7; }
+  62% { transform: scale(1.18); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
 }
 
 @keyframes cat-drop-in {
-  0% { transform: translateY(-34px) scale(0.92, 1.08); opacity: 0.65; }
-  70% { transform: translateY(4px) scale(1.06, 0.92); opacity: 1; }
-  100% { transform: translateY(0) scale(1, 1); opacity: 1; }
+  0% { transform: translate3d(0, calc(-100% * var(--drop-rows, 1)), 0) scale(0.94, 1.07); opacity: 0.72; }
+  76% { transform: translate3d(0, 4%, 0) scale(1.05, 0.94); opacity: 1; }
+  100% { transform: translate3d(0, 0, 0) scale(1, 1); opacity: 1; }
+}
+
+@keyframes score-pop-float {
+  0% { transform: translate3d(-50%, -25%, 0) scale(0.65); opacity: 0; }
+  22% { transform: translate3d(-50%, -65%, 0) scale(1.14); opacity: 1; }
+  78% { transform: translate3d(-50%, -125%, 0) scale(1); opacity: 0.95; }
+  100% { transform: translate3d(-50%, -165%, 0) scale(0.92); opacity: 0; }
+}
+
+@keyframes board-impact {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  22% { transform: translate3d(-2px, 1.5px, 0); }
+  50% { transform: translate3d(2px, -1.5px, 0); }
+  76% { transform: translate3d(-1px, 0, 0); }
+}
+
+@keyframes hud-score-bump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.12); }
+  100% { transform: scale(1); }
 }
 
 @keyframes cat-wiggle {
@@ -161,11 +235,55 @@ dialog[open] {
   .anim-idle-twitch {
     animation: cat-idle-twitch 5.2s ease-in-out infinite;
   }
+  .anim-swap-slide {
+    animation: cat-swap-slide 130ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: transform;
+  }
   .anim-match-pop {
-    animation: cat-match-pop 280ms ease-out forwards;
+    animation: cat-match-pop 340ms cubic-bezier(0.2, 0.9, 0.25, 1) var(--pop-delay, 0ms) forwards;
+    will-change: transform, opacity;
+  }
+  .anim-cell-ignite {
+    animation: cat-cell-ignite 360ms ease-out var(--pop-delay, 0ms) forwards;
+    will-change: transform, opacity;
+  }
+  .anim-shockwave {
+    animation: match-shockwave 420ms cubic-bezier(0.16, 1, 0.3, 1) var(--pop-delay, 0ms) forwards;
+    will-change: transform, opacity;
+  }
+  .anim-particle {
+    animation: match-particle-burst 460ms cubic-bezier(0.16, 1, 0.3, 1) var(--p-delay, 0ms) forwards;
+    will-change: transform, opacity;
+  }
+  .anim-beam-h {
+    animation: match-beam-flash-h 380ms cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+    will-change: transform, opacity;
+  }
+  .anim-beam-v {
+    animation: match-beam-flash-v 380ms cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+    will-change: transform, opacity;
+  }
+  .anim-powerup-forge {
+    animation: powerup-forge-ring 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    will-change: transform, opacity;
+  }
+  .anim-powerup-spawn {
+    animation: powerup-spawn-pop 360ms var(--ease-spring) forwards;
+    will-change: transform, opacity;
   }
   .anim-drop-in {
-    animation: cat-drop-in 320ms var(--ease-bounce) forwards;
+    animation: cat-drop-in calc(240ms + var(--drop-rows, 1) * 32ms) var(--ease-bounce) forwards;
+    will-change: transform, opacity;
+  }
+  .anim-score-pop {
+    animation: score-pop-float 780ms ease-out forwards;
+    will-change: transform, opacity;
+  }
+  .anim-board-impact {
+    animation: board-impact 260ms ease-out;
+  }
+  .anim-hud-bump {
+    animation: hud-score-bump 240ms var(--ease-spring);
   }
   .anim-wiggle {
     animation: cat-wiggle 260ms ease-in-out;
@@ -186,6 +304,15 @@ dialog[open] {
     opacity: 0;
     transition: opacity 150ms ease;
   }
+  .anim-particle,
+  .anim-shockwave,
+  .anim-beam-h,
+  .anim-beam-v,
+  .anim-powerup-forge,
+  .anim-cell-ignite {
+    display: none;
+  }
+  .anim-score-pop,
   .anim-float-up {
     opacity: 1;
   }

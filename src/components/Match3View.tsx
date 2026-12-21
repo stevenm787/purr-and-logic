@@ -1,12 +1,18 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   areAdjacent,
+  buildMatchParticles,
+  computeDropDistances,
+  computeMatchBeams,
+  computeMatchCentroid,
   countRemainingCushions,
   createBoard,
   createSeededRng,
   hasValidMoves,
   resolveSwap,
   shuffleBoard,
+  type MatchBeam,
+  type MatchParticle,
 } from '../engines/match3';
 import { CatAvatar } from '../assets/cats/CatAvatar';
 import { soundEngine } from '../assets/audio/soundEngine';
@@ -17,7 +23,20 @@ import type {
   Coord,
   Locale,
   Match3LevelConfig,
+  SpawnedPowerUp,
 } from '../types/game';
+
+interface MatchVfxBurst {
+  id: string;
+  clearedCoords: Coord[];
+  beams: MatchBeam[];
+  particles: MatchParticle[];
+  spawnedPowerUps: SpawnedPowerUp[];
+  centroid: { xPct: number; yPct: number };
+  scoreGained: number;
+  comboIndex: number;
+  accentHex: '#AAFF00' | '#00F5FF';
+}
 
 interface Match3ViewProps {
   config: Match3LevelConfig;
@@ -50,6 +69,8 @@ export const Match3View: React.FC<Match3ViewProps> = ({
   const completedRef = useRef(false);
   const pointerStartRef = useRef<{ coord: Coord; x: number; y: number } | null>(null);
   const oomDialogRef = useRef<HTMLDialogElement>(null);
+  const vfxTimersRef = useRef<number[]>([]);
+  const burstSeqRef = useRef(0);
 
   const [board, setBoard] = useState<CatTile[][]>(() =>
     createBoard({
@@ -61,7 +82,14 @@ export const Match3View: React.FC<Match3ViewProps> = ({
     })
   );
   const [selected, setSelected] = useState<Coord | null>(null);
+  const [swapSlides, setSwapSlides] = useState<Record<string, { dxPct: number; dyPct: number }>>({});
   const [clearingSet, setClearingSet] = useState<Set<string>>(new Set());
+  const [clearingDelays, setClearingDelays] = useState<Record<string, number>>({});
+  const [dropDistances, setDropDistances] = useState<Record<string, number>>({});
+  const [spawnedPowerUpIds, setSpawnedPowerUpIds] = useState<Set<string>>(new Set());
+  const [bursts, setBursts] = useState<MatchVfxBurst[]>([]);
+  const [boardImpacting, setBoardImpacting] = useState(false);
+  const [scoreBumpTick, setScoreBumpTick] = useState(0);
   const [wiggleSet, setWiggleSet] = useState<Set<string>>(new Set());
   const [busy, setBusy] = useState(false);
   const [score, setScore] = useState(0);
@@ -76,7 +104,18 @@ export const Match3View: React.FC<Match3ViewProps> = ({
   });
   const [comboBanner, setComboBanner] = useState<string | null>(null);
   const [showOutOfMoves, setShowOutOfMoves] = useState(false);
-  const [refillTick, setRefillTick] = useState(0);
+  const [idleTick, setIdleTick] = useState(0);
+
+  const clearVfxTimers = useCallback(() => {
+    for (const id of vfxTimersRef.current) {
+      window.clearTimeout(id);
+    }
+    vfxTimersRef.current = [];
+  }, []);
+
+  useEffect(() => {
+    return () => clearVfxTimers();
+  }, [clearVfxTimers]);
 
   // Consume Zen Start bonus once on mount
   useEffect(() => {
@@ -133,10 +172,18 @@ export const Match3View: React.FC<Match3ViewProps> = ({
 
   const handleRestart = useCallback(() => {
     soundEngine.tap();
+    clearVfxTimers();
     completedRef.current = false;
     setShowOutOfMoves(false);
     setSelected(null);
+    setSwapSlides({});
     setClearingSet(new Set());
+    setClearingDelays({});
+    setDropDistances({});
+    setSpawnedPowerUpIds(new Set());
+    setBursts([]);
+    setBoardImpacting(false);
+    setScoreBumpTick(0);
     setWiggleSet(new Set());
     setBusy(false);
     setScore(0);
@@ -145,7 +192,7 @@ export const Match3View: React.FC<Match3ViewProps> = ({
     setPurrProgress(0);
     setPurrHintsEarned(0);
     setComboBanner(null);
-    setRefillTick((n) => n + 1);
+    setIdleTick((n) => n + 1);
     rngRef.current = createSeededRng(config.seed + 7919);
     setBoard(
       createBoard({
@@ -155,7 +202,7 @@ export const Match3View: React.FC<Match3ViewProps> = ({
         cushionCoords: config.cushionCoords,
       })
     );
-  }, [config]);
+  }, [clearVfxTimers, config]);
 
   const attemptSwap = useCallback(
     async (a: Coord, b: Coord) => {
@@ -187,13 +234,74 @@ export const Match3View: React.FC<Match3ViewProps> = ({
       let runningHints = purrHintsEarned;
       let latestBoard = board;
 
+      // Step 0: animate swapped pair sliding into their new slots
+      if (res.steps.length > 0) {
+        const swappedBoard = res.steps[0].boardBeforeClear as CatTile[][];
+        const dx = (b.col - a.col) * 100;
+        const dy = (b.row - a.row) * 100;
+        setBoard(swappedBoard);
+        setSwapSlides({
+          [`${a.row},${a.col}`]: { dxPct: dx, dyPct: dy },
+          [`${b.row},${b.col}`]: { dxPct: -dx, dyPct: -dy },
+        });
+        await new Promise((r) => window.setTimeout(r, 130));
+        setSwapSlides({});
+      }
+
       for (const step of res.steps) {
-        // Show cleared highlight / pop
+        // Show staggered neon pop, energy beams, shockwaves & particle burst
         const clearedKeys = new Set(step.clearedCoords.map((c) => `${c.row},${c.col}`));
+        const delays: Record<string, number> = {};
+        step.clearedCoords.forEach((c, idx) => {
+          delays[`${c.row},${c.col}`] = Math.min(70, idx * 14);
+        });
+
+        const isPowerUpStep =
+          Boolean(step.triggeredCombo) || step.spawnedPowerUps.length > 0;
+        const accentHex: '#AAFF00' | '#00F5FF' =
+          isPowerUpStep || step.comboIndex >= 2 ? '#00F5FF' : '#AAFF00';
+
+        burstSeqRef.current += 1;
+        const burstId = `burst-${burstSeqRef.current}`;
+        const newBurst: MatchVfxBurst = {
+          id: burstId,
+          clearedCoords: step.clearedCoords,
+          beams: computeMatchBeams(step.clearedCoords),
+          particles: buildMatchParticles(
+            step.clearedCoords,
+            config.gridSize,
+            step.comboIndex,
+            isPowerUpStep
+          ),
+          spawnedPowerUps: step.spawnedPowerUps,
+          centroid: computeMatchCentroid(step.clearedCoords, config.gridSize),
+          scoreGained: step.scoreGained,
+          comboIndex: step.comboIndex,
+          accentHex,
+        };
+
         setBoard(step.boardBeforeClear as CatTile[][]);
         setClearingSet(clearedKeys);
+        setClearingDelays(delays);
+        setBursts((prev) => [...prev, newBurst]);
 
-        if (step.triggeredCombo || step.spawnedPowerUps.length > 0) {
+        if (
+          step.comboIndex >= 2 ||
+          step.triggeredCombo ||
+          step.clearedCoords.length >= 5
+        ) {
+          setBoardImpacting(false);
+          window.requestAnimationFrame(() => setBoardImpacting(true));
+          const impactTimer = window.setTimeout(() => setBoardImpacting(false), 280);
+          vfxTimersRef.current.push(impactTimer);
+        }
+
+        const pruneTimer = window.setTimeout(() => {
+          setBursts((prev) => prev.filter((item) => item.id !== burstId));
+        }, 820);
+        vfxTimersRef.current.push(pruneTimer);
+
+        if (isPowerUpStep) {
           soundEngine.powerUp();
         } else {
           soundEngine.match(step.comboIndex);
@@ -205,23 +313,45 @@ export const Match3View: React.FC<Match3ViewProps> = ({
           setComboBanner(t(locale, 'match3.combo', { combo: step.comboIndex }));
         }
 
-        await new Promise((r) => window.setTimeout(r, 230));
+        await new Promise((r) => window.setTimeout(r, 350));
 
-        // Update tallies
+        // Update tallies & compute targeted gravity drop distances
         runningScore += step.scoreGained;
         for (const [breed, count] of Object.entries(step.clearedBreeds)) {
           const br = breed as CatBreed;
           runningCollected[br] = (runningCollected[br] ?? 0) + (count ?? 0);
         }
 
+        const nextDrops = computeDropDistances(step.boardBeforeClear, step.boardAfterRefill);
+        const newPowerIds = new Set<string>();
+        const prevPowerIds = new Set<string>();
+        for (const row of step.boardBeforeClear) {
+          for (const tile of row) {
+            if (tile && tile.powerUp !== 'none') prevPowerIds.add(tile.id);
+          }
+        }
+        for (const row of step.boardAfterRefill) {
+          for (const tile of row) {
+            if (tile.powerUp !== 'none' && !prevPowerIds.has(tile.id)) {
+              newPowerIds.add(tile.id);
+            }
+          }
+        }
+
         setScore(runningScore);
+        setScoreBumpTick((n) => n + 1);
         setCollected({ ...runningCollected });
         setClearingSet(new Set());
+        setClearingDelays({});
+        setDropDistances(nextDrops);
+        setSpawnedPowerUpIds(newPowerIds);
         setBoard(step.boardAfterRefill);
-        setRefillTick((n) => n + 1);
+        setIdleTick((n) => n + 1);
         latestBoard = step.boardAfterRefill;
 
-        await new Promise((r) => window.setTimeout(r, 210));
+        await new Promise((r) => window.setTimeout(r, 280));
+        setDropDistances({});
+        setSpawnedPowerUpIds(new Set());
       }
 
       // Charge Purr-fect Hint meter on cascades or power-up chains
@@ -269,6 +399,7 @@ export const Match3View: React.FC<Match3ViewProps> = ({
       collected,
       computeStars,
       config.breeds,
+      config.gridSize,
       locale,
       movesLeft,
       onComplete,
@@ -446,7 +577,9 @@ export const Match3View: React.FC<Match3ViewProps> = ({
         `}</style>
         <section
           aria-label={t(locale, 'common.mode_match3')}
-          className="m3-board-shell relative flex shrink-0 items-center justify-center rounded-3xl border-2 border-ts-purple/70 bg-graphite-raised p-2 shadow-[0_0_36px_rgba(155,92,255,0.18)]"
+          className={`m3-board-shell relative flex shrink-0 items-center justify-center overflow-hidden rounded-3xl border-2 border-ts-purple/70 bg-graphite-raised p-2 shadow-[0_0_36px_rgba(155,92,255,0.18)] ${
+            boardImpacting ? 'anim-board-impact' : ''
+          }`}
         >
           <div
             className="board-gesture-surface grid h-full w-full gap-1"
@@ -460,8 +593,33 @@ export const Match3View: React.FC<Match3ViewProps> = ({
                 const k = `${r},${c}`;
                 const isSelected = selected?.row === r && selected?.col === c;
                 const isClearing = clearingSet.has(k);
+                const popDelay = clearingDelays[k] ?? 0;
+                const swapOffset = swapSlides[k];
+                const dropRows = dropDistances[tile.id];
+                const isSpawnedPowerUp = spawnedPowerUpIds.has(tile.id);
                 const isWiggling = wiggleSet.has(k);
-                const shouldIdle = (r * 7 + c * 13 + refillTick) % 9 === 0 && !busy;
+                const shouldIdle = (r * 7 + c * 13 + idleTick) % 9 === 0 && !busy;
+
+                const tileStyle: React.CSSProperties = {
+                  ...(tile.hasCushion
+                    ? {
+                        backgroundImage:
+                          'repeating-linear-gradient(45deg, rgba(155,92,255,0.16) 0, rgba(155,92,255,0.16) 6px, transparent 6px, transparent 12px)',
+                      }
+                    : {}),
+                  ...(isClearing
+                    ? ({ '--pop-delay': `${popDelay}ms` } as React.CSSProperties)
+                    : {}),
+                  ...(swapOffset
+                    ? ({
+                        '--swap-x': `${swapOffset.dxPct}%`,
+                        '--swap-y': `${swapOffset.dyPct}%`,
+                      } as React.CSSProperties)
+                    : {}),
+                  ...(dropRows
+                    ? ({ '--drop-rows': String(dropRows) } as React.CSSProperties)
+                    : {}),
+                };
 
                 return (
                   <button
@@ -485,23 +643,29 @@ export const Match3View: React.FC<Match3ViewProps> = ({
                       isSelected
                         ? 'z-10 scale-105 border-2 border-ts-cyan bg-purple-surface shadow-[0_0_16px_rgba(0,245,255,0.45)]'
                         : 'hover:border-ts-purple/80'
-                    } ${isClearing ? 'anim-match-pop' : ''} ${
-                      isWiggling ? 'anim-wiggle' : ''
-                    } ${!isClearing && !isWiggling && refillTick > 0 ? 'anim-drop-in' : ''}`}
-                    style={
-                      tile.hasCushion
-                        ? {
-                            backgroundImage:
-                              'repeating-linear-gradient(45deg, rgba(155,92,255,0.16) 0, rgba(155,92,255,0.16) 6px, transparent 6px, transparent 12px)',
-                          }
-                        : undefined
-                    }
+                    } ${isWiggling ? 'anim-wiggle' : ''} ${
+                      swapOffset ? 'z-20 anim-swap-slide' : ''
+                    } ${!isClearing && !isWiggling && !swapOffset && dropRows ? 'anim-drop-in' : ''}`}
+                    style={Object.keys(tileStyle).length > 0 ? tileStyle : undefined}
                   >
+                    {isClearing && (
+                      <span
+                        aria-hidden="true"
+                        className="anim-cell-ignite pointer-events-none absolute inset-0 rounded-xl border-2 border-ts-lime bg-purple-surface"
+                        style={{ '--pop-delay': `${popDelay}ms` } as React.CSSProperties}
+                      />
+                    )}
                     <CatAvatar
                       breed={tile.breed}
                       powerUp={tile.powerUp}
                       className={`h-[88%] w-[88%] pointer-events-none ${
-                        shouldIdle ? 'anim-idle-twitch' : ''
+                        isClearing
+                          ? 'anim-match-pop'
+                          : isSpawnedPowerUp
+                            ? 'anim-powerup-spawn'
+                            : shouldIdle
+                              ? 'anim-idle-twitch'
+                              : ''
                       }`}
                     />
                   </button>
@@ -509,6 +673,150 @@ export const Match3View: React.FC<Match3ViewProps> = ({
               })
             )}
           </div>
+
+          {/* Match VFX Overlay Layer (strictly non-interactive, clipped to board) */}
+          {bursts.length > 0 && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-2 overflow-hidden rounded-2xl"
+            >
+              {bursts.map((burst) => (
+                <React.Fragment key={burst.id}>
+                  {/* Glowing energy beams along contiguous match runs */}
+                  {burst.beams.map((beam) => {
+                    const isH = beam.orientation === 'h';
+                    const leftPct = (beam.startCol / config.gridSize) * 100;
+                    const topPct = (beam.startRow / config.gridSize) * 100;
+                    const spanPct = (beam.length / config.gridSize) * 100;
+                    const cellPct = 100 / config.gridSize;
+                    return (
+                      <div
+                        key={`${burst.id}-${beam.id}`}
+                        className={`absolute rounded-full ${isH ? 'anim-beam-h' : 'anim-beam-v'}`}
+                        style={{
+                          left: isH
+                            ? `${leftPct + 1}%`
+                            : `${leftPct + cellPct / 2}%`,
+                          top: isH
+                            ? `${topPct + cellPct / 2}%`
+                            : `${topPct + 1}%`,
+                          width: isH ? `${spanPct - 2}%` : '12px',
+                          height: isH ? '12px' : `${spanPct - 2}%`,
+                          backgroundColor: burst.accentHex,
+                          boxShadow: `0 0 18px ${burst.accentHex}, 0 0 30px #9B5CFF`,
+                        }}
+                      />
+                    );
+                  })}
+
+                  {/* Expanding shockwave rings on each cleared tile */}
+                  {burst.clearedCoords.map((coord, idx) => {
+                    const cx = ((coord.col + 0.5) / config.gridSize) * 100;
+                    const cy = ((coord.row + 0.5) / config.gridSize) * 100;
+                    const ringColor =
+                      (idx + burst.comboIndex) % 2 === 0 ? burst.accentHex : '#9B5CFF';
+                    return (
+                      <div
+                        key={`${burst.id}-ring-${coord.row}-${coord.col}`}
+                        className="anim-shockwave absolute rounded-full border-[3px]"
+                        style={
+                          {
+                            left: `${cx}%`,
+                            top: `${cy}%`,
+                            width: `${100 / config.gridSize}%`,
+                            height: `${100 / config.gridSize}%`,
+                            borderColor: ringColor,
+                            boxShadow: `0 0 12px ${ringColor}`,
+                            '--pop-delay': `${Math.min(70, idx * 14)}ms`,
+                          } as React.CSSProperties
+                        }
+                      />
+                    );
+                  })}
+
+                  {/* Power-up forge halos */}
+                  {burst.spawnedPowerUps.map((sp) => {
+                    const cx = ((sp.col + 0.5) / config.gridSize) * 100;
+                    const cy = ((sp.row + 0.5) / config.gridSize) * 100;
+                    return (
+                      <div
+                        key={`${burst.id}-forge-${sp.row}-${sp.col}`}
+                        className="anim-powerup-forge absolute rounded-lg border-[3px] border-ts-cyan"
+                        style={{
+                          left: `${cx}%`,
+                          top: `${cy}%`,
+                          width: `${(100 / config.gridSize) * 1.15}%`,
+                          height: `${(100 / config.gridSize) * 1.15}%`,
+                          boxShadow: '0 0 22px #00F5FF, inset 0 0 12px #AAFF00',
+                        }}
+                      />
+                    );
+                  })}
+
+                  {/* Radial sparkle, diamond, and dot particles */}
+                  {burst.particles.map((p) => (
+                    <span
+                      key={`${burst.id}-${p.id}`}
+                      className="anim-particle absolute"
+                      style={
+                        {
+                          left: `${p.xPct}%`,
+                          top: `${p.yPct}%`,
+                          width: `${p.sizePx}px`,
+                          height: `${p.sizePx}px`,
+                          '--dx': `${p.dxPx}px`,
+                          '--dy': `${p.dyPx}px`,
+                          '--rot': `${p.rotDeg}deg`,
+                          '--p-delay': `${p.delayMs}ms`,
+                        } as React.CSSProperties
+                      }
+                    >
+                      {p.shape === 'star' ? (
+                        <svg viewBox="0 0 16 16" className="h-full w-full">
+                          <polygon
+                            points="8,0 10.2,5.8 16,8 10.2,10.2 8,16 5.8,10.2 0,8 5.8,5.8"
+                            fill={p.color}
+                          />
+                        </svg>
+                      ) : p.shape === 'diamond' ? (
+                        <span
+                          className="block h-full w-full rotate-45 rounded-[1px]"
+                          style={{
+                            backgroundColor: p.color,
+                            boxShadow: `0 0 8px ${p.color}`,
+                          }}
+                        />
+                      ) : (
+                        <span
+                          className="block h-full w-full rounded-full"
+                          style={{
+                            backgroundColor: p.color,
+                            boxShadow: `0 0 8px ${p.color}`,
+                          }}
+                        />
+                      )}
+                    </span>
+                  ))}
+
+                  {/* Floating +score callout */}
+                  <div
+                    className={`anim-score-pop absolute rounded-full border-2 bg-void/95 px-3 py-0.5 text-sm font-extrabold sm:text-base ${
+                      burst.accentHex === '#00F5FF'
+                        ? 'border-ts-cyan text-ts-cyan shadow-[0_0_16px_rgba(0,245,255,0.45)]'
+                        : 'border-ts-lime text-ts-lime shadow-[0_0_16px_rgba(170,255,0,0.45)]'
+                    }`}
+                    style={{
+                      left: `${burst.centroid.xPct}%`,
+                      top: `${burst.centroid.yPct}%`,
+                    }}
+                  >
+                    +{burst.scoreGained}
+                    {burst.comboIndex >= 2 ? ` ×${burst.comboIndex}` : ''}
+                  </div>
+                </React.Fragment>
+              ))}
+            </div>
+          )}
 
           {/* Combo Pop Banner */}
           {comboBanner && (
@@ -554,7 +862,12 @@ export const Match3View: React.FC<Match3ViewProps> = ({
               <span className="text-xs font-bold uppercase tracking-wider text-ts-lime-muted">
                 {t(locale, 'match3.score')}
               </span>
-              <span className="text-3xl font-extrabold leading-tight text-ts-lime">
+              <span
+                key={`score-${scoreBumpTick}`}
+                className={`text-3xl font-extrabold leading-tight text-ts-lime ${
+                  scoreBumpTick > 0 ? 'anim-hud-bump' : ''
+                }`}
+              >
                 {score}
               </span>
             </div>
