@@ -404,7 +404,8 @@ export const Match3View: React.FC<Match3ViewProps> = ({
         <div className="flex flex-col items-center text-center">
           <h1 className="text-base font-extrabold leading-tight text-ts-cyan sm:text-lg">
             {t(locale, 'common.level', { level: config.level })} •{' '}
-            {t(locale, 'common.mode_match3')}
+            {t(locale, 'common.mode_match3')} •{' '}
+            {t(locale, `match3.difficulty.${config.difficulty}` as const)}
           </h1>
         </div>
 

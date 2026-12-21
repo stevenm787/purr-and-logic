@@ -94,11 +94,14 @@ function pickMRVCell(
 
 /**
  * Counts solutions up to `limit` using bitmask MRV backtracking.
+ * When `maxNodes` is supplied and exceeded, returns `limit` conservatively
+ * so carving never compromises uniqueness or stalls on hard boards.
  */
 export function countSolutions(
   inputGrid: number[],
   size: 4 | 6 | 9,
-  limit = 2
+  limit = 2,
+  maxNodes?: number
 ): number {
   const { boxRows, boxCols } = getSudokuBoxDims(size);
   const grid = inputGrid.slice();
@@ -106,9 +109,17 @@ export function countSolutions(
   if (!state) return 0;
 
   let found = 0;
+  let nodes = 0;
 
   const dfs = () => {
     if (found >= limit) return;
+    if (maxNodes !== undefined) {
+      nodes += 1;
+      if (nodes > maxNodes) {
+        found = limit;
+        return;
+      }
+    }
     const next = pickMRVCell(grid, size, boxRows, boxCols, state);
     if (!next) {
       found += 1;
@@ -142,6 +153,28 @@ export function countSolutions(
 
   dfs();
   return found;
+}
+
+/**
+ * Counts how many empty cells have exactly 1 legal candidate (naked singles).
+ */
+export function countInitialNakedSingles(grid: number[], size: 4 | 6 | 9): number {
+  const { boxRows, boxCols } = getSudokuBoxDims(size);
+  const state = initBitState(grid, size);
+  if (!state) return 0;
+
+  let singles = 0;
+  for (let r = 0; r < size; r++) {
+    const rMask = state.rows[r];
+    for (let c = 0; c < size; c++) {
+      if (grid[r * size + c] !== 0) continue;
+      const b = boxIndex(r, c, size, boxRows, boxCols);
+      const used = rMask | state.cols[c] | state.boxes[b];
+      const cand = state.allMask & ~used;
+      if (popcount(cand) === 1) singles += 1;
+    }
+  }
+  return singles;
 }
 
 export function solveSudoku(

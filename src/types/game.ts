@@ -64,12 +64,21 @@ export type Match3Objective =
   | { type: 'collect'; targets: Partial<Record<CatBreed, number>> }
   | { type: 'cushions'; target: number };
 
+export type Match3Difficulty =
+  | 'cozy'
+  | 'playful'
+  | 'clever'
+  | 'tricky'
+  | 'expert'
+  | 'master';
+
 export interface Match3LevelConfig {
   level: number;
   mode: 'match3';
   gridSize: 7 | 8;
   breeds: CatBreed[];
   maxMoves: number;
+  difficulty: Match3Difficulty;
   objective: Match3Objective;
   cushionCoords: Coord[];
   starThresholds: [number, number, number];
@@ -77,7 +86,14 @@ export interface Match3LevelConfig {
   introducesLilacFold?: boolean;
 }
 
-export type SudokuDifficulty = 'mini' | 'warm_up' | 'easy' | 'medium' | 'hard';
+export type SudokuDifficulty =
+  | 'mini'
+  | 'warm_up'
+  | 'easy'
+  | 'medium'
+  | 'hard'
+  | 'expert'
+  | 'master';
 
 export interface SudokuLevelConfig {
   level: number;

@@ -1,6 +1,13 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { t, type TranslationKey } from '../i18n';
-import { LOUNGE_ITEMS, TOTAL_FEATURED_LEVELS, getLevelConfig } from '../engines/levels';
+import {
+  LOUNGE_ITEMS,
+  MAX_LEVEL,
+  TOTAL_CHAPTERS,
+  getChapterBounds,
+  getChapterForLevel,
+  getLevelConfig,
+} from '../engines/levels';
 import type { PlayerProgress, StreakState } from '../types/game';
 import { LoungeIllustration } from '../assets/cats/LoungeIllustration';
 import { CatAvatar } from '../assets/cats/CatAvatar';
@@ -27,8 +34,16 @@ export const HomeLounge: React.FC<HomeLoungeProps> = ({
   onToggleGentleErrors,
 }) => {
   const { locale } = progress;
-  const maxShownLevel = Math.max(TOTAL_FEATURED_LEVELS, progress.currentLevel + 2);
-  const levels = Array.from({ length: maxShownLevel }, (_, i) => i + 1);
+  const [selectedChapter, setSelectedChapter] = useState<number>(() =>
+    getChapterForLevel(progress.currentLevel)
+  );
+
+  useEffect(() => {
+    setSelectedChapter(getChapterForLevel(progress.currentLevel));
+  }, [progress.currentLevel]);
+
+  const { start, end } = getChapterBounds(selectedChapter);
+  const levels = Array.from({ length: end - start + 1 }, (_, i) => start + i);
   const streakUnit =
     streak.count === 1
       ? t(locale, 'home.streak_day_one')
@@ -196,11 +211,48 @@ export const HomeLounge: React.FC<HomeLoungeProps> = ({
             </span>
           </button>
 
-          <h2 className="mt-1 text-lg font-extrabold text-ts-lavender">
-            {t(locale, 'home.levels_title')}
-          </h2>
+          <div className="mt-1 flex items-center justify-between gap-2">
+            <h2 className="text-lg font-extrabold text-ts-lavender">
+              {t(locale, 'home.levels_title')}
+            </h2>
+            <span className="rounded-full border border-ts-purple/60 bg-purple-surface px-3 py-1 text-xs font-extrabold text-ts-cyan">
+              {t(locale, 'home.level_progress', {
+                current: progress.currentLevel,
+                max: MAX_LEVEL,
+              })}
+            </span>
+          </div>
 
-          <div className="ts-scroll grid flex-1 grid-cols-3 gap-2.5 overflow-y-auto pr-1 sm:grid-cols-4 landscape:max-h-[490px] portrait:max-h-[340px]">
+          <div className="flex items-center justify-between gap-2 rounded-2xl border border-[#2D2740] bg-graphite-raised p-1.5">
+            <button
+              type="button"
+              onClick={() => setSelectedChapter((c) => Math.max(1, c - 1))}
+              disabled={selectedChapter <= 1}
+              aria-label={t(locale, 'home.chapter_prev')}
+              className="touch-btn rounded-xl border border-ts-purple/70 bg-graphite px-3 text-xl font-extrabold text-ts-cyan hover:bg-purple-surface disabled:opacity-35"
+            >
+              ‹
+            </button>
+            <div className="flex-1 text-center text-sm font-extrabold text-ts-cyan">
+              {t(locale, 'home.chapter_label', {
+                chapter: selectedChapter,
+                total: TOTAL_CHAPTERS,
+                start,
+                end,
+              })}
+            </div>
+            <button
+              type="button"
+              onClick={() => setSelectedChapter((c) => Math.min(TOTAL_CHAPTERS, c + 1))}
+              disabled={selectedChapter >= TOTAL_CHAPTERS}
+              aria-label={t(locale, 'home.chapter_next')}
+              className="touch-btn rounded-xl border border-ts-purple/70 bg-graphite px-3 text-xl font-extrabold text-ts-cyan hover:bg-purple-surface disabled:opacity-35"
+            >
+              ›
+            </button>
+          </div>
+
+          <div className="ts-scroll grid flex-1 grid-cols-3 gap-2.5 overflow-y-auto pr-1 sm:grid-cols-4 landscape:max-h-[420px] portrait:max-h-[300px]">
             {levels.map((lvl) => {
               const cfg = getLevelConfig(lvl);
               const stars = progress.starsByLevel[lvl] ?? 0;
@@ -229,7 +281,7 @@ export const HomeLounge: React.FC<HomeLoungeProps> = ({
                 >
                   <span className="text-lg font-extrabold leading-none">{lvl}</span>
                   <span className="text-[11px] font-bold text-ts-lavender">
-                    {isMatch3 ? '◈ 3' : '⊞ 9'}
+                    {isMatch3 ? '◈ 3' : `⊞ ${cfg.size}`}
                   </span>
                   <span className="text-xs leading-none tracking-wider" aria-hidden="true">
                     {[1, 2, 3].map((s) => (

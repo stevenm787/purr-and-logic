@@ -12,6 +12,7 @@ interface VictoryModalProps {
   score?: number;
   purrHintsEarned?: number;
   unlockedItem?: LoungeItem;
+  hasNextLevel?: boolean;
   onNextLevel: () => void;
   onReplay: () => void;
   onHome: () => void;
@@ -29,6 +30,7 @@ export const VictoryModal: React.FC<VictoryModalProps> = ({
   score,
   purrHintsEarned = 0,
   unlockedItem,
+  hasNextLevel = true,
   onNextLevel,
   onReplay,
   onHome,
@@ -143,33 +145,62 @@ export const VictoryModal: React.FC<VictoryModalProps> = ({
           </div>
         )}
 
-        <div className="mt-2 flex w-full flex-col gap-3">
-          <button
-            ref={nextBtnRef}
-            type="button"
-            autoFocus
-            onClick={onNextLevel}
-            className="touch-btn w-full rounded-2xl border-2 border-void bg-ts-lime px-6 py-3 text-lg font-extrabold text-void shadow-[0_0_24px_rgba(170,255,0,0.28)] hover:brightness-110"
-          >
-            {t(locale, 'victory.next_level')}
-          </button>
-
-          <div className="grid grid-cols-2 gap-3">
-            <button
-              type="button"
-              onClick={onReplay}
-              className="touch-btn rounded-2xl border border-ts-purple bg-graphite-raised px-4 py-3 text-base font-bold text-ts-cyan hover:bg-purple-surface"
-            >
-              {t(locale, 'victory.replay')}
-            </button>
-            <button
-              type="button"
-              onClick={onHome}
-              className="touch-btn rounded-2xl border border-ts-purple bg-graphite-raised px-4 py-3 text-base font-bold text-ts-lavender hover:bg-purple-surface"
-            >
-              {t(locale, 'victory.home')}
-            </button>
+        {!hasNextLevel && (
+          <div className="w-full rounded-2xl border-2 border-ts-lime bg-purple-surface p-4 text-base font-extrabold text-ts-lime">
+            {t(locale, 'victory.all_complete')}
           </div>
+        )}
+
+        <div className="mt-2 flex w-full flex-col gap-3">
+          {hasNextLevel ? (
+            <>
+              <button
+                ref={nextBtnRef}
+                type="button"
+                autoFocus
+                onClick={onNextLevel}
+                className="touch-btn w-full rounded-2xl border-2 border-void bg-ts-lime px-6 py-3 text-lg font-extrabold text-void shadow-[0_0_24px_rgba(170,255,0,0.28)] hover:brightness-110"
+              >
+                {t(locale, 'victory.next_level')}
+              </button>
+
+              <div className="grid grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={onReplay}
+                  className="touch-btn rounded-2xl border border-ts-purple bg-graphite-raised px-4 py-3 text-base font-bold text-ts-cyan hover:bg-purple-surface"
+                >
+                  {t(locale, 'victory.replay')}
+                </button>
+                <button
+                  type="button"
+                  onClick={onHome}
+                  className="touch-btn rounded-2xl border border-ts-purple bg-graphite-raised px-4 py-3 text-base font-bold text-ts-lavender hover:bg-purple-surface"
+                >
+                  {t(locale, 'victory.home')}
+                </button>
+              </div>
+            </>
+          ) : (
+            <>
+              <button
+                ref={nextBtnRef}
+                type="button"
+                autoFocus
+                onClick={onHome}
+                className="touch-btn w-full rounded-2xl border-2 border-void bg-ts-lime px-6 py-3 text-lg font-extrabold text-void shadow-[0_0_24px_rgba(170,255,0,0.28)] hover:brightness-110"
+              >
+                {t(locale, 'victory.home')}
+              </button>
+              <button
+                type="button"
+                onClick={onReplay}
+                className="touch-btn w-full rounded-2xl border border-ts-purple bg-graphite-raised px-4 py-3 text-base font-bold text-ts-cyan hover:bg-purple-surface"
+              >
+                {t(locale, 'victory.replay')}
+              </button>
+            </>
+          )}
         </div>
       </div>
     </dialog>

@@ -1,4 +1,5 @@
 import type { PlayerProgress, StreakState } from '../types/game';
+import { MAX_LEVEL } from '../engines/levels';
 
 const DB_NAME = 'purr-and-logic-db';
 const DB_VERSION = 1;
@@ -82,16 +83,24 @@ async function idbSet<T>(key: string, value: T): Promise<void> {
   });
 }
 
+function clampProgress(raw: Partial<PlayerProgress>): PlayerProgress {
+  const merged = { ...DEFAULT_PROGRESS, ...raw };
+  return {
+    ...merged,
+    currentLevel: Math.min(MAX_LEVEL, Math.max(1, Math.floor(merged.currentLevel || 1))),
+  };
+}
+
 export async function loadProgress(): Promise<PlayerProgress> {
   const fromIdb = await idbGet<Partial<PlayerProgress>>(PROGRESS_KEY);
   if (fromIdb) {
-    return { ...DEFAULT_PROGRESS, ...fromIdb };
+    return clampProgress(fromIdb);
   }
   try {
     const raw = localStorage.getItem(LS_PROGRESS_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<PlayerProgress>;
-      return { ...DEFAULT_PROGRESS, ...parsed };
+      return clampProgress(parsed);
     }
   } catch {
     // Ignore storage errors

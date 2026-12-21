@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { getLevelConfig, getUnlockedItemForLevel } from './engines/levels';
+import { MAX_LEVEL, getLevelConfig, getUnlockedItemForLevel } from './engines/levels';
 import {
   DEFAULT_PROGRESS,
   DEFAULT_STREAK,
@@ -100,8 +100,9 @@ export const App: React.FC = () => {
   const handleSelectLevel = useCallback((level: number) => {
     soundEngine.unlock();
     soundEngine.tap();
+    const safeLevel = Math.min(MAX_LEVEL, Math.max(1, Math.floor(level)));
     setVictory(null);
-    setActiveLevel(level);
+    setActiveLevel(safeLevel);
     setPlayNonce((n) => n + 1);
     setScreen('play');
   }, []);
@@ -121,7 +122,7 @@ export const App: React.FC = () => {
             : prev.unlockedLoungeItems;
         return {
           ...prev,
-          currentLevel: Math.max(prev.currentLevel, activeLevel + 1),
+          currentLevel: Math.min(MAX_LEVEL, Math.max(prev.currentLevel, activeLevel + 1)),
           starsByLevel: {
             ...prev.starsByLevel,
             [activeLevel]: Math.max(prevStars, stars) as 1 | 2 | 3,
@@ -158,7 +159,7 @@ export const App: React.FC = () => {
             : prev.unlockedLoungeItems;
         return {
           ...prev,
-          currentLevel: Math.max(prev.currentLevel, activeLevel + 1),
+          currentLevel: Math.min(MAX_LEVEL, Math.max(prev.currentLevel, activeLevel + 1)),
           starsByLevel: {
             ...prev.starsByLevel,
             [activeLevel]: Math.max(prevStars, stars) as 1 | 2 | 3,
@@ -263,7 +264,8 @@ export const App: React.FC = () => {
           score={victory.score}
           purrHintsEarned={victory.purrHintsEarned}
           unlockedItem={victory.unlockedItem}
-          onNextLevel={() => handleSelectLevel(victory.level + 1)}
+          hasNextLevel={victory.level < MAX_LEVEL}
+          onNextLevel={() => handleSelectLevel(Math.min(MAX_LEVEL, victory.level + 1))}
           onReplay={() => handleSelectLevel(victory.level)}
           onHome={() => {
             setVictory(null);

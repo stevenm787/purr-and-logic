@@ -51,7 +51,13 @@ export const SudokuView: React.FC<SudokuViewProps> = ({
   const completedRef = useRef(false);
 
   const [cells, setCells] = useState<SudokuCell[][]>(
-    () => generateSudoku({ size, clues: config.clues, seed: config.seed }).cells
+    () =>
+      generateSudoku({
+        size,
+        clues: config.clues,
+        seed: config.seed,
+        difficulty: config.difficulty,
+      }).cells
   );
   const [history, setHistory] = useState<SudokuCell[][][]>([]);
   const [selected, setSelected] = useState<Coord | null>(null);
@@ -187,6 +193,7 @@ export const SudokuView: React.FC<SudokuViewProps> = ({
         size,
         clues: config.clues,
         seed: config.seed + Math.floor(Math.random() * 50),
+        difficulty: config.difficulty,
       }).cells
     );
   };

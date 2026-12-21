@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { getLevelConfig } from '../levels';
+import type { SudokuLevelConfig } from '../../types/game';
 import {
   clearConflictingNotes,
   computeConflicts,
@@ -82,5 +84,23 @@ describe('Sudoku Engine', () => {
       row.map((c) => ({ ...c, value: c.solution, hasConflict: false }))
     );
     expect(isSudokuSolved(solvedCells)).toBe(true);
+  });
+
+  it('generates sampled Sudoku levels up to Level 1000 uniquely in < 150ms', () => {
+    const sampleLevels = [6, 80, 150, 300, 500, 650, 800, 950, 1000];
+    for (const lvl of sampleLevels) {
+      const cfg = getLevelConfig(lvl) as SudokuLevelConfig;
+      const t0 = performance.now();
+      const g = generateSudoku({
+        size: cfg.size,
+        clues: cfg.clues,
+        seed: cfg.seed,
+        difficulty: cfg.difficulty,
+      });
+      const dt = performance.now() - t0;
+
+      expect(dt, `Level ${lvl} (${cfg.difficulty}) took ${dt.toFixed(1)}ms`).toBeLessThan(150);
+      expect(countSolutions(g.puzzle, cfg.size, 2), `Level ${lvl} unique`).toBe(1);
+    }
   });
 });
