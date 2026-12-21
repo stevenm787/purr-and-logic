@@ -39,11 +39,11 @@ export const LoungeIllustration: React.FC<LoungeIllustrationProps> = ({
       <g>
         <rect x="148" y="24" width="124" height="92" rx="12" fill="#080808" stroke={has('windowsill') ? '#9B5CFF' : '#2D2740'} strokeWidth="4" />
         {/* Moon & stars */}
-        <circle cx="232" cy="54" r="14" fill="#00F5FF" opacity="0.24" />
-        <path d="M236 42 A12 12 0 1 0 236 66 A9 9 0 1 1 236 42 Z" fill="#00F5FF" />
-        <circle cx="174" cy="48" r="2.2" fill="#AAFF00" />
+        <circle cx="232" cy="54" r="14" fill="#AAFF00" opacity="0.24" />
+        <path d="M236 42 A12 12 0 1 0 236 66 A9 9 0 1 1 236 42 Z" fill="#AAFF00" />
+        <circle cx="174" cy="48" r="2.2" fill="#00F5FF" />
         <circle cx="195" cy="62" r="1.8" fill="#9B5CFF" />
-        <circle cx="208" cy="40" r="1.6" fill="#52C8D4" />
+        <circle cx="208" cy="40" r="1.6" fill="#8EC83E" />
         {/* Crossbars */}
         <line x1="210" y1="24" x2="210" y2="116" stroke="#2D2740" strokeWidth="3" />
         <line x1="148" y1="74" x2="272" y2="74" stroke="#2D2740" strokeWidth="3" />
@@ -62,7 +62,7 @@ export const LoungeIllustration: React.FC<LoungeIllustrationProps> = ({
               cx={x}
               cy={idx % 2 === 0 ? 28 : 31}
               r="5"
-              fill={idx % 3 === 0 ? '#AAFF00' : idx % 3 === 1 ? '#00F5FF' : '#9B5CFF'}
+              fill={idx % 3 === 0 ? '#00F5FF' : idx % 3 === 1 ? '#AAFF00' : '#9B5CFF'}
             />
           ))}
         </g>
@@ -72,7 +72,7 @@ export const LoungeIllustration: React.FC<LoungeIllustrationProps> = ({
       {has('cozy_rug') && (
         <g>
           <ellipse cx="210" cy="196" rx="112" ry="22" fill="#251A3D" stroke="#9B5CFF" strokeWidth="2.5" />
-          <ellipse cx="210" cy="196" rx="84" ry="14" fill="none" stroke="#00F5FF" strokeWidth="1.8" strokeDasharray="6 6" />
+          <ellipse cx="210" cy="196" rx="84" ry="14" fill="none" stroke="#AAFF00" strokeWidth="1.8" strokeDasharray="6 6" />
         </g>
       )}
 
@@ -85,7 +85,7 @@ export const LoungeIllustration: React.FC<LoungeIllustrationProps> = ({
           <line x1="72" y1="128" x2="88" y2="128" stroke="#5A3316" strokeWidth="2" />
           <line x1="72" y1="142" x2="88" y2="142" stroke="#5A3316" strokeWidth="2" />
           <line x1="72" y1="156" x2="88" y2="156" stroke="#5A3316" strokeWidth="2" />
-          <circle cx="80" cy="96" r="10" fill="#00F5FF" stroke="#080808" strokeWidth="2" />
+          <circle cx="80" cy="96" r="10" fill="#AAFF00" stroke="#080808" strokeWidth="2" />
         </g>
       )}
 
@@ -95,7 +95,7 @@ export const LoungeIllustration: React.FC<LoungeIllustrationProps> = ({
           <rect x="318" y="168" width="76" height="14" rx="7" fill="#251A3D" stroke="#9B5CFF" strokeWidth="2" />
           <rect x="348" y="88" width="16" height="82" rx="4" fill="#546E94" />
           <rect x="320" y="78" width="72" height="14" rx="7" fill="#9B5CFF" />
-          <rect x="330" y="122" width="52" height="12" rx="6" fill="#0B2A30" stroke="#00F5FF" strokeWidth="2" />
+          <rect x="330" y="122" width="52" height="12" rx="6" fill="#1B2A08" stroke="#AAFF00" strokeWidth="2" />
         </g>
       )}
 
@@ -103,7 +103,7 @@ export const LoungeIllustration: React.FC<LoungeIllustrationProps> = ({
       {has('yarn_basket') && (
         <g>
           <path d="M124 180 L132 204 L172 204 L180 180 Z" fill="#6E442B" stroke="#080808" strokeWidth="2" />
-          <circle cx="144" cy="176" r="11" fill="#AAFF00" stroke="#080808" strokeWidth="1.8" />
+          <circle cx="144" cy="176" r="11" fill="#00F5FF" stroke="#080808" strokeWidth="1.8" />
           <circle cx="161" cy="176" r="10" fill="#9B5CFF" stroke="#080808" strokeWidth="1.8" />
           <path d="M138 173 Q145 180 151 172" stroke="#080808" strokeWidth="1.6" fill="none" />
         </g>

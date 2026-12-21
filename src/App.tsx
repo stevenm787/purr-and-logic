@@ -195,7 +195,7 @@ export const App: React.FC = () => {
 
   return (
     <div
-      className="min-h-[100dvh] w-full bg-void text-ts-cyan"
+      className="min-h-[100dvh] w-full bg-void text-ts-lime"
       onPointerDown={() => soundEngine.unlock()}
     >
       {screen === 'splash' && (

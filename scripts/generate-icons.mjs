@@ -108,11 +108,11 @@ function writePng(filePath, size) {
         color = [0x22, 0x16, 0x3b, 0xff];
       }
 
-      // Glowing Neon Cyan eyes
+      // Glowing Neon Lime eyes
       const leDist = Math.hypot((u - 39) / 5.2, (v - 55) / 6.0);
       const reDist = Math.hypot((u - 61) / 5.2, (v - 55) / 6.0);
       if (leDist <= 1 || reDist <= 1) {
-        color = CYAN;
+        color = LIME;
       }
       // Vertical slit pupils
       if (
@@ -121,21 +121,21 @@ function writePng(filePath, size) {
       ) {
         color = VOID;
       }
-      // Eye specular dots (cyan-tinted, zero white)
+      // Eye specular dots (lime-tinted, zero white)
       if (Math.hypot(u - 40.8, v - 52.8) < 1.2 || Math.hypot(u - 62.8, v - 52.8) < 1.2) {
-        color = CYAN;
-      }
-
-      // Forehead Tourmaline diamond gem (Neon Lime rare pop)
-      const gemD = Math.abs(u - 50) * 1.15 + Math.abs(v - 42);
-      if (gemD < 4.2) {
         color = LIME;
       }
 
-      // Cute cat nose (diamond cyan)
+      // Forehead Tourmaline diamond gem (Neon Cyan rare pop)
+      const gemD = Math.abs(u - 50) * 1.15 + Math.abs(v - 42);
+      if (gemD < 4.2) {
+        color = CYAN;
+      }
+
+      // Cute cat nose (diamond lime)
       const noseD = Math.abs(u - 50) + Math.abs(v - 63) * 1.25;
       if (noseD < 3.0) {
-        color = CYAN;
+        color = LIME;
       }
 
       // Whiskers
@@ -147,11 +147,11 @@ function writePng(filePath, size) {
         color = PURPLE;
       }
 
-      // Subtle lime sparkle star at top right
+      // Subtle cyan sparkle star at top right
       const sx = Math.abs(u - 78);
       const sy = Math.abs(v - 20);
       if ((sx < 1.2 && sy < 5.5) || (sy < 1.2 && sx < 5.5) || sx + sy < 2.2) {
-        color = LIME;
+        color = CYAN;
       }
 
       setPixel(x, y, color);

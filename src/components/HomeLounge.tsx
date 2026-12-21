@@ -53,7 +53,7 @@ export const HomeLounge: React.FC<HomeLoungeProps> = ({
   ).length;
 
   return (
-    <div className="flex min-h-[100dvh] w-full flex-col bg-void text-ts-cyan">
+    <div className="flex min-h-[100dvh] w-full flex-col bg-void text-ts-lime">
       {/* Top Bar */}
       <header className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2D2740] bg-graphite px-4 py-2.5">
         <div className="flex items-center gap-3">
@@ -61,7 +61,7 @@ export const HomeLounge: React.FC<HomeLoungeProps> = ({
             <CatAvatar breed="lilac_fold" size={38} />
           </div>
           <div>
-            <h1 className="text-xl font-extrabold leading-tight text-ts-cyan">
+            <h1 className="text-xl font-extrabold leading-tight text-ts-lime">
               {t(locale, 'app.title')}
             </h1>
             <p className="text-xs font-semibold text-ts-lavender">
@@ -75,7 +75,7 @@ export const HomeLounge: React.FC<HomeLoungeProps> = ({
             type="button"
             onClick={onToggleSound}
             aria-pressed={progress.soundEnabled}
-            className="touch-btn rounded-xl border border-ts-purple/70 bg-graphite-raised px-3.5 text-sm font-bold text-ts-cyan hover:bg-purple-surface"
+            className="touch-btn rounded-xl border border-ts-purple/70 bg-graphite-raised px-3.5 text-sm font-bold text-ts-lime hover:bg-purple-surface"
           >
             {t(locale, progress.soundEnabled ? 'common.sound_on' : 'common.sound_off')}
           </button>
@@ -83,7 +83,7 @@ export const HomeLounge: React.FC<HomeLoungeProps> = ({
             type="button"
             onClick={onToggleGentleErrors}
             aria-pressed={progress.gentleErrorHighlight}
-            className="touch-btn rounded-xl border border-ts-purple/70 bg-graphite-raised px-3.5 text-sm font-bold text-ts-cyan-muted hover:bg-purple-surface"
+            className="touch-btn rounded-xl border border-ts-purple/70 bg-graphite-raised px-3.5 text-sm font-bold text-ts-lime-muted hover:bg-purple-surface"
           >
             {t(
               locale,
@@ -93,7 +93,7 @@ export const HomeLounge: React.FC<HomeLoungeProps> = ({
           <button
             type="button"
             onClick={onToggleLocale}
-            className="touch-btn rounded-xl border-2 border-ts-cyan bg-cyan-surface px-4 text-sm font-extrabold text-ts-cyan hover:bg-ts-cyan hover:text-void"
+            className="touch-btn rounded-xl border-2 border-ts-lime bg-lime-surface px-4 text-sm font-extrabold text-ts-lime hover:bg-ts-lime hover:text-void"
           >
             {t(locale, 'common.lang_toggle')}
           </button>
@@ -108,7 +108,7 @@ export const HomeLounge: React.FC<HomeLoungeProps> = ({
             <h2 className="text-lg font-extrabold text-ts-lavender">
               {t(locale, 'home.lounge_title')}
             </h2>
-            <span className="rounded-full border border-ts-purple/60 bg-purple-surface px-3 py-1 text-sm font-bold text-ts-cyan">
+            <span className="rounded-full border border-ts-purple/60 bg-purple-surface px-3 py-1 text-sm font-bold text-ts-lime">
               {t(locale, 'home.streak', { count: streak.count, unit: streakUnit })}
             </span>
           </div>
@@ -123,15 +123,15 @@ export const HomeLounge: React.FC<HomeLoungeProps> = ({
 
           {/* Synergy Status Pills */}
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <div className="flex items-center gap-2 rounded-2xl border border-ts-cyan/40 bg-cyan-surface px-3 py-2.5 text-sm font-bold text-ts-cyan">
-              <span aria-hidden="true" className="text-lg text-ts-lime">✦</span>
+            <div className="flex items-center gap-2 rounded-2xl border border-ts-lime/40 bg-lime-surface px-3 py-2.5 text-sm font-bold text-ts-lime">
+              <span aria-hidden="true" className="text-lg text-ts-cyan">✦</span>
               <span>{t(locale, 'home.purr_hints', { count: progress.savedPurrHints })}</span>
             </div>
             <div
               className={`flex items-center gap-2 rounded-2xl border px-3 py-2.5 text-sm font-bold ${
                 progress.hasZenStartBonus
-                  ? 'border-ts-lime bg-purple-surface text-ts-lime'
-                  : 'border-[#2D2740] bg-graphite-raised text-ts-cyan-muted'
+                  ? 'border-ts-cyan bg-purple-surface text-ts-cyan'
+                  : 'border-[#2D2740] bg-graphite-raised text-ts-lime-muted'
               }`}
             >
               <span aria-hidden="true" className="text-lg">
@@ -148,7 +148,7 @@ export const HomeLounge: React.FC<HomeLoungeProps> = ({
 
           {/* Collection Strip */}
           <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-ts-cyan-muted">
+            <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-ts-lime-muted">
               <span>{t(locale, 'home.collection_title')}</span>
               <span>
                 {t(locale, 'home.unlocked_count', {
@@ -166,14 +166,14 @@ export const HomeLounge: React.FC<HomeLoungeProps> = ({
                     title={t(locale, item.nameKey as TranslationKey)}
                     className={`flex flex-col items-center justify-center gap-1 rounded-xl border p-2 text-center ${
                       unlocked
-                        ? 'border-ts-purple/80 bg-purple-surface text-ts-cyan'
+                        ? 'border-ts-purple/80 bg-purple-surface text-ts-lime'
                         : 'border-[#2D2740] bg-void/80 text-[#595273]'
                     }`}
                   >
                     {unlocked && item.breed ? (
                       <CatAvatar breed={item.breed} size={32} />
                     ) : unlocked ? (
-                      <span aria-hidden="true" className="text-xl text-ts-lime">◆</span>
+                      <span aria-hidden="true" className="text-xl text-ts-cyan">◆</span>
                     ) : (
                       <span aria-hidden="true" className="text-lg">?</span>
                     )}
@@ -188,7 +188,7 @@ export const HomeLounge: React.FC<HomeLoungeProps> = ({
             </div>
           </div>
 
-          <p className="mt-auto text-center text-xs font-semibold text-ts-cyan-muted">
+          <p className="mt-auto text-center text-xs font-semibold text-ts-lime-muted">
             {t(locale, 'home.free_play_badge')}
           </p>
         </section>
@@ -198,10 +198,10 @@ export const HomeLounge: React.FC<HomeLoungeProps> = ({
           <button
             type="button"
             onClick={() => onSelectLevel(progress.currentLevel)}
-            className="touch-btn w-full gap-3 rounded-2xl border-2 border-void bg-ts-cyan px-6 py-4 text-xl font-extrabold text-void shadow-[0_0_28px_rgba(0,245,255,0.28)] hover:brightness-110"
+            className="touch-btn w-full gap-3 rounded-2xl border-2 border-void bg-ts-lime px-6 py-4 text-xl font-extrabold text-void shadow-[0_0_28px_rgba(170,255,0,0.28)] hover:brightness-110"
           >
             <span>{t(locale, 'home.play_level', { level: progress.currentLevel })}</span>
-            <span className="rounded-lg bg-void px-2.5 py-0.5 text-sm font-bold text-ts-cyan">
+            <span className="rounded-lg bg-void px-2.5 py-0.5 text-sm font-bold text-ts-lime">
               {t(
                 locale,
                 progress.currentLevel % 2 === 1
@@ -215,7 +215,7 @@ export const HomeLounge: React.FC<HomeLoungeProps> = ({
             <h2 className="text-lg font-extrabold text-ts-lavender">
               {t(locale, 'home.levels_title')}
             </h2>
-            <span className="rounded-full border border-ts-purple/60 bg-purple-surface px-3 py-1 text-xs font-extrabold text-ts-cyan">
+            <span className="rounded-full border border-ts-purple/60 bg-purple-surface px-3 py-1 text-xs font-extrabold text-ts-lime">
               {t(locale, 'home.level_progress', {
                 current: progress.currentLevel,
                 max: MAX_LEVEL,
@@ -229,11 +229,11 @@ export const HomeLounge: React.FC<HomeLoungeProps> = ({
               onClick={() => setSelectedChapter((c) => Math.max(1, c - 1))}
               disabled={selectedChapter <= 1}
               aria-label={t(locale, 'home.chapter_prev')}
-              className="touch-btn rounded-xl border border-ts-purple/70 bg-graphite px-3 text-xl font-extrabold text-ts-cyan hover:bg-purple-surface disabled:opacity-35"
+              className="touch-btn rounded-xl border border-ts-purple/70 bg-graphite px-3 text-xl font-extrabold text-ts-lime hover:bg-purple-surface disabled:opacity-35"
             >
               ‹
             </button>
-            <div className="flex-1 text-center text-sm font-extrabold text-ts-cyan">
+            <div className="flex-1 text-center text-sm font-extrabold text-ts-lime">
               {t(locale, 'home.chapter_label', {
                 chapter: selectedChapter,
                 total: TOTAL_CHAPTERS,
@@ -246,7 +246,7 @@ export const HomeLounge: React.FC<HomeLoungeProps> = ({
               onClick={() => setSelectedChapter((c) => Math.min(TOTAL_CHAPTERS, c + 1))}
               disabled={selectedChapter >= TOTAL_CHAPTERS}
               aria-label={t(locale, 'home.chapter_next')}
-              className="touch-btn rounded-xl border border-ts-purple/70 bg-graphite px-3 text-xl font-extrabold text-ts-cyan hover:bg-purple-surface disabled:opacity-35"
+              className="touch-btn rounded-xl border border-ts-purple/70 bg-graphite px-3 text-xl font-extrabold text-ts-lime hover:bg-purple-surface disabled:opacity-35"
             >
               ›
             </button>
@@ -271,12 +271,12 @@ export const HomeLounge: React.FC<HomeLoungeProps> = ({
                   )}`}
                   className={`touch-btn flex-col gap-1 rounded-2xl border-2 px-2 py-2.5 ${
                     isCurrent
-                      ? 'border-ts-lime bg-purple-surface text-ts-cyan shadow-[0_0_16px_rgba(170,255,0,0.25)]'
+                      ? 'border-ts-cyan bg-purple-surface text-ts-lime shadow-[0_0_16px_rgba(0,245,255,0.25)]'
                       : isUnlocked
                         ? isMatch3
-                          ? 'border-ts-purple/80 bg-graphite-raised text-ts-cyan hover:bg-purple-surface'
-                          : 'border-ts-cyan/60 bg-cyan-surface text-ts-cyan hover:bg-purple-surface'
-                        : 'border-[#2D2740] bg-void text-ts-cyan-muted/75 hover:border-ts-purple/60'
+                          ? 'border-ts-purple/80 bg-graphite-raised text-ts-lime hover:bg-purple-surface'
+                          : 'border-ts-lime/60 bg-lime-surface text-ts-lime hover:bg-purple-surface'
+                        : 'border-[#2D2740] bg-void text-ts-lime-muted/75 hover:border-ts-purple/60'
                   }`}
                 >
                   <span className="text-lg font-extrabold leading-none">{lvl}</span>
@@ -287,7 +287,7 @@ export const HomeLounge: React.FC<HomeLoungeProps> = ({
                     {[1, 2, 3].map((s) => (
                       <span
                         key={s}
-                        className={s <= stars ? 'text-ts-lime' : 'text-[#2D2740]'}
+                        className={s <= stars ? 'text-ts-cyan' : 'text-[#2D2740]'}
                       >
                         ★
                       </span>

@@ -335,13 +335,13 @@ export const Match3View: React.FC<Match3ViewProps> = ({
       const pct = Math.min(100, Math.round((score / config.objective.target) * 100));
       return (
         <div className="flex flex-col gap-1.5">
-          <div className="flex items-center justify-between text-sm font-bold text-ts-cyan">
+          <div className="flex items-center justify-between text-sm font-bold text-ts-lime">
             <span>{t(locale, 'match3.goal_score', { target: config.objective.target })}</span>
-            <span className="text-ts-lime">{pct}%</span>
+            <span className="text-ts-cyan">{pct}%</span>
           </div>
           <div className="h-3 w-full overflow-hidden rounded-full bg-void">
             <div
-              className="h-full rounded-full bg-ts-cyan transition-all duration-300"
+              className="h-full rounded-full bg-ts-lime transition-all duration-300"
               style={{ width: `${pct}%` }}
             />
           </div>
@@ -365,8 +365,8 @@ export const Match3View: React.FC<Match3ViewProps> = ({
                   key={breed}
                   className={`flex items-center gap-2 rounded-xl border px-2.5 py-1.5 text-sm font-bold ${
                     done
-                      ? 'border-ts-lime bg-purple-surface text-ts-lime'
-                      : 'border-[#2D2740] bg-void text-ts-cyan'
+                      ? 'border-ts-cyan bg-purple-surface text-ts-cyan'
+                      : 'border-[#2D2740] bg-void text-ts-lime'
                   }`}
                 >
                   <CatAvatar breed={br} size={26} />
@@ -382,27 +382,27 @@ export const Match3View: React.FC<Match3ViewProps> = ({
     }
 
     return (
-      <div className="flex items-center justify-between rounded-xl border border-ts-purple/60 bg-purple-surface px-3 py-2 text-sm font-bold text-ts-cyan">
+      <div className="flex items-center justify-between rounded-xl border border-ts-purple/60 bg-purple-surface px-3 py-2 text-sm font-bold text-ts-lime">
         <span>{t(locale, 'match3.goal_cushions', { left: cushionsLeft })}</span>
-        <span aria-hidden="true" className="text-lg text-ts-lime">◆</span>
+        <span aria-hidden="true" className="text-lg text-ts-cyan">◆</span>
       </div>
     );
   };
 
   return (
-    <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-void text-ts-cyan">
+    <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-void text-ts-lime">
       {/* Compact Header */}
       <header className="flex shrink-0 items-center justify-between gap-2 border-b border-[#2D2740] bg-graphite px-3 py-2">
         <button
           type="button"
           onClick={onBackHome}
-          className="touch-btn rounded-xl border border-ts-purple/70 bg-graphite-raised px-4 text-sm font-bold text-ts-cyan hover:bg-purple-surface"
+          className="touch-btn rounded-xl border border-ts-purple/70 bg-graphite-raised px-4 text-sm font-bold text-ts-lime hover:bg-purple-surface"
         >
           ← {t(locale, 'common.back')}
         </button>
 
         <div className="flex flex-col items-center text-center">
-          <h1 className="text-base font-extrabold leading-tight text-ts-cyan sm:text-lg">
+          <h1 className="text-base font-extrabold leading-tight text-ts-lime sm:text-lg">
             {t(locale, 'common.level', { level: config.level })} •{' '}
             {t(locale, 'common.mode_match3')} •{' '}
             {t(locale, `match3.difficulty.${config.difficulty}` as const)}
@@ -415,14 +415,14 @@ export const Match3View: React.FC<Match3ViewProps> = ({
             onClick={onToggleSound}
             aria-label={t(locale, soundEnabled ? 'common.sound_on' : 'common.sound_off')}
             aria-pressed={soundEnabled}
-            className="touch-btn rounded-xl border border-ts-purple/70 bg-graphite-raised px-3 text-sm font-bold text-ts-cyan"
+            className="touch-btn rounded-xl border border-ts-purple/70 bg-graphite-raised px-3 text-sm font-bold text-ts-lime"
           >
             {soundEnabled ? '♪' : '♪×'}
           </button>
           <button
             type="button"
             onClick={onToggleLocale}
-            className="touch-btn rounded-xl border border-ts-cyan/70 bg-cyan-surface px-3 text-xs font-extrabold text-ts-cyan"
+            className="touch-btn rounded-xl border border-ts-lime/70 bg-lime-surface px-3 text-xs font-extrabold text-ts-lime"
           >
             {locale.toUpperCase()}
           </button>
@@ -483,7 +483,7 @@ export const Match3View: React.FC<Match3ViewProps> = ({
                         : 'border-[#2D2740] bg-graphite'
                     } ${
                       isSelected
-                        ? 'z-10 scale-105 border-2 border-ts-lime bg-purple-surface shadow-[0_0_16px_rgba(170,255,0,0.45)]'
+                        ? 'z-10 scale-105 border-2 border-ts-cyan bg-purple-surface shadow-[0_0_16px_rgba(0,245,255,0.45)]'
                         : 'hover:border-ts-purple/80'
                     } ${isClearing ? 'anim-match-pop' : ''} ${
                       isWiggling ? 'anim-wiggle' : ''
@@ -516,7 +516,7 @@ export const Match3View: React.FC<Match3ViewProps> = ({
               aria-live="polite"
               className="anim-float-up pointer-events-none absolute inset-x-0 top-1/3 flex justify-center"
             >
-              <span className="rounded-2xl border-2 border-void bg-ts-lime px-5 py-2 text-2xl font-extrabold text-void shadow-xl">
+              <span className="rounded-2xl border-2 border-void bg-ts-cyan px-5 py-2 text-2xl font-extrabold text-void shadow-xl">
                 {comboBanner}
               </span>
             </div>
@@ -527,7 +527,7 @@ export const Match3View: React.FC<Match3ViewProps> = ({
             <div
               role="status"
               aria-live="polite"
-              className="pointer-events-none absolute bottom-3 left-3 right-3 rounded-2xl border border-ts-cyan bg-void/95 px-4 py-2 text-center text-sm font-extrabold text-ts-cyan shadow-lg"
+              className="pointer-events-none absolute bottom-3 left-3 right-3 rounded-2xl border border-ts-lime bg-void/95 px-4 py-2 text-center text-sm font-extrabold text-ts-lime shadow-lg"
             >
               {toast}
             </div>
@@ -544,17 +544,17 @@ export const Match3View: React.FC<Match3ViewProps> = ({
               </span>
               <span
                 className={`text-3xl font-extrabold leading-tight ${
-                  movesLeft <= 5 ? 'text-ts-conflict-fg' : 'text-ts-cyan'
+                  movesLeft <= 5 ? 'text-ts-conflict-fg' : 'text-ts-lime'
                 }`}
               >
                 {movesLeft}
               </span>
             </div>
-            <div className="flex flex-col items-center rounded-2xl border border-ts-cyan/40 bg-cyan-surface py-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-ts-cyan-muted">
+            <div className="flex flex-col items-center rounded-2xl border border-ts-lime/40 bg-lime-surface py-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-ts-lime-muted">
                 {t(locale, 'match3.score')}
               </span>
-              <span className="text-3xl font-extrabold leading-tight text-ts-cyan">
+              <span className="text-3xl font-extrabold leading-tight text-ts-lime">
                 {score}
               </span>
             </div>
@@ -569,17 +569,17 @@ export const Match3View: React.FC<Match3ViewProps> = ({
           <div className="hidden flex-col gap-1.5 rounded-2xl border border-[#2D2740] bg-graphite-raised p-3 landscape:flex">
             <div className="flex items-center justify-between text-xs font-bold text-ts-lavender">
               <span>{t(locale, 'match3.purr_meter')}</span>
-              <span className="text-ts-lime">
+              <span className="text-ts-cyan">
                 {purrHintsEarned > 0 ? `+${purrHintsEarned}` : `${purrProgress}/${PURR_METER_MAX}`}
               </span>
             </div>
             <div className="h-2.5 w-full overflow-hidden rounded-full bg-void">
               <div
-                className="h-full rounded-full bg-ts-lime transition-all duration-300"
+                className="h-full rounded-full bg-ts-cyan transition-all duration-300"
                 style={{ width: `${(purrProgress / PURR_METER_MAX) * 100}%` }}
               />
             </div>
-            <p className="mt-1 text-xs font-medium text-ts-cyan-muted">
+            <p className="mt-1 text-xs font-medium text-ts-lime-muted">
               {t(locale, 'match3.tip')}
             </p>
           </div>
@@ -587,7 +587,7 @@ export const Match3View: React.FC<Match3ViewProps> = ({
           <button
             type="button"
             onClick={handleRestart}
-            className="touch-btn w-full rounded-2xl border border-ts-purple bg-graphite-raised px-4 text-sm font-extrabold text-ts-cyan hover:bg-purple-surface"
+            className="touch-btn w-full rounded-2xl border border-ts-purple bg-graphite-raised px-4 text-sm font-extrabold text-ts-lime hover:bg-purple-surface"
           >
             ↻ {t(locale, 'common.restart')}
           </button>
@@ -604,10 +604,10 @@ export const Match3View: React.FC<Match3ViewProps> = ({
         }}
       >
         <div className="flex flex-col items-center gap-4 p-7 text-center">
-          <h1 id="oom-title" className="text-2xl font-extrabold text-ts-cyan">
+          <h1 id="oom-title" className="text-2xl font-extrabold text-ts-lime">
             {t(locale, 'match3.oom_title')}
           </h1>
-          <p className="text-base font-medium text-ts-cyan-muted">
+          <p className="text-base font-medium text-ts-lime-muted">
             {t(locale, 'match3.oom_body')}
           </p>
           <div className="mt-2 flex w-full flex-col gap-3">
@@ -615,7 +615,7 @@ export const Match3View: React.FC<Match3ViewProps> = ({
               type="button"
               autoFocus
               onClick={handleRestart}
-              className="touch-btn w-full rounded-2xl border-2 border-void bg-ts-cyan px-6 py-3 text-lg font-extrabold text-void"
+              className="touch-btn w-full rounded-2xl border-2 border-void bg-ts-lime px-6 py-3 text-lg font-extrabold text-void"
             >
               {t(locale, 'match3.oom_retry')}
             </button>

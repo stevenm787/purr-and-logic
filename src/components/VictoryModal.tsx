@@ -59,7 +59,7 @@ export const VictoryModal: React.FC<VictoryModalProps> = ({
         e.preventDefault();
         onHome();
       }}
-      className="bg-graphite text-ts-cyan"
+      className="bg-graphite text-ts-lime"
     >
       <div className="flex flex-col items-center gap-5 p-7 text-center">
         <span className="rounded-full border border-ts-purple bg-purple-surface px-4 py-1 text-sm font-bold text-ts-lavender">
@@ -69,12 +69,12 @@ export const VictoryModal: React.FC<VictoryModalProps> = ({
 
         <h1
           id="victory-modal-title"
-          className="text-3xl font-extrabold tracking-tight text-ts-cyan"
+          className="text-3xl font-extrabold tracking-tight text-ts-lime"
         >
           {t(locale, 'victory.title')}
         </h1>
 
-        {/* 1-3 Neon Lime Yarn Stars */}
+        {/* 1-3 Neon Cyan Yarn Stars */}
         <div
           className="flex items-center justify-center gap-3"
           role="img"
@@ -91,7 +91,7 @@ export const VictoryModal: React.FC<VictoryModalProps> = ({
               >
                 <polygon
                   points="32,4 40,22 60,24 45,38 49,58 32,47 15,58 19,38 4,24 24,22"
-                  fill={active ? '#AAFF00' : '#1E1C28'}
+                  fill={active ? '#00F5FF' : '#1E1C28'}
                   stroke={active ? '#080808' : '#6941B5'}
                   strokeWidth="3"
                   strokeLinejoin="round"
@@ -111,13 +111,13 @@ export const VictoryModal: React.FC<VictoryModalProps> = ({
         </div>
 
         {score !== undefined && (
-          <div className="text-xl font-bold text-ts-cyan-muted">
+          <div className="text-xl font-bold text-ts-lime-muted">
             {t(locale, 'victory.score_label', { score })}
           </div>
         )}
 
         {/* Cross-Mode Synergy Reward */}
-        <div className="w-full rounded-2xl border border-ts-purple bg-purple-surface p-4 text-base font-bold text-ts-lime">
+        <div className="w-full rounded-2xl border border-ts-purple bg-purple-surface p-4 text-base font-bold text-ts-cyan">
           {mode === 'sudoku'
             ? t(locale, 'victory.synergy_match3')
             : t(locale, 'victory.synergy_sudoku', { count: Math.max(1, purrHintsEarned) })}
@@ -125,20 +125,20 @@ export const VictoryModal: React.FC<VictoryModalProps> = ({
 
         {/* Newly unlocked Cat Portrait or Lounge Item */}
         {unlockedItem && (
-          <div className="flex w-full items-center justify-center gap-4 rounded-2xl border border-ts-cyan/40 bg-cyan-surface p-3">
+          <div className="flex w-full items-center justify-center gap-4 rounded-2xl border border-ts-lime/40 bg-lime-surface p-3">
             {unlockedItem.breed ? (
               <CatAvatar breed={unlockedItem.breed} size={52} />
             ) : (
               <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden="true">
-                <rect x="6" y="10" width="36" height="28" rx="8" fill="#251A3D" stroke="#00F5FF" strokeWidth="2.5" />
-                <polygon points="24,16 28,23 35,24 30,29 31,36 24,32 17,36 18,29 13,24 20,23" fill="#AAFF00" />
+                <rect x="6" y="10" width="36" height="28" rx="8" fill="#251A3D" stroke="#AAFF00" strokeWidth="2.5" />
+                <polygon points="24,16 28,23 35,24 30,29 31,36 24,32 17,36 18,29 13,24 20,23" fill="#00F5FF" />
               </svg>
             )}
             <div className="text-left">
-              <div className="text-xs font-bold uppercase tracking-wider text-ts-cyan-muted">
+              <div className="text-xs font-bold uppercase tracking-wider text-ts-lime-muted">
                 {t(locale, 'victory.unlock_title')}
               </div>
-              <div className="text-lg font-extrabold text-ts-cyan">
+              <div className="text-lg font-extrabold text-ts-lime">
                 {t(locale, unlockedItem.nameKey as TranslationKey)}
               </div>
             </div>
@@ -146,7 +146,7 @@ export const VictoryModal: React.FC<VictoryModalProps> = ({
         )}
 
         {!hasNextLevel && (
-          <div className="w-full rounded-2xl border-2 border-ts-lime bg-purple-surface p-4 text-base font-extrabold text-ts-lime">
+          <div className="w-full rounded-2xl border-2 border-ts-cyan bg-purple-surface p-4 text-base font-extrabold text-ts-cyan">
             {t(locale, 'victory.all_complete')}
           </div>
         )}
@@ -159,7 +159,7 @@ export const VictoryModal: React.FC<VictoryModalProps> = ({
                 type="button"
                 autoFocus
                 onClick={onNextLevel}
-                className="touch-btn w-full rounded-2xl border-2 border-void bg-ts-lime px-6 py-3 text-lg font-extrabold text-void shadow-[0_0_24px_rgba(170,255,0,0.28)] hover:brightness-110"
+                className="touch-btn w-full rounded-2xl border-2 border-void bg-ts-cyan px-6 py-3 text-lg font-extrabold text-void shadow-[0_0_24px_rgba(0,245,255,0.28)] hover:brightness-110"
               >
                 {t(locale, 'victory.next_level')}
               </button>
@@ -168,7 +168,7 @@ export const VictoryModal: React.FC<VictoryModalProps> = ({
                 <button
                   type="button"
                   onClick={onReplay}
-                  className="touch-btn rounded-2xl border border-ts-purple bg-graphite-raised px-4 py-3 text-base font-bold text-ts-cyan hover:bg-purple-surface"
+                  className="touch-btn rounded-2xl border border-ts-purple bg-graphite-raised px-4 py-3 text-base font-bold text-ts-lime hover:bg-purple-surface"
                 >
                   {t(locale, 'victory.replay')}
                 </button>
@@ -188,14 +188,14 @@ export const VictoryModal: React.FC<VictoryModalProps> = ({
                 type="button"
                 autoFocus
                 onClick={onHome}
-                className="touch-btn w-full rounded-2xl border-2 border-void bg-ts-lime px-6 py-3 text-lg font-extrabold text-void shadow-[0_0_24px_rgba(170,255,0,0.28)] hover:brightness-110"
+                className="touch-btn w-full rounded-2xl border-2 border-void bg-ts-cyan px-6 py-3 text-lg font-extrabold text-void shadow-[0_0_24px_rgba(0,245,255,0.28)] hover:brightness-110"
               >
                 {t(locale, 'victory.home')}
               </button>
               <button
                 type="button"
                 onClick={onReplay}
-                className="touch-btn w-full rounded-2xl border border-ts-purple bg-graphite-raised px-4 py-3 text-base font-bold text-ts-cyan hover:bg-purple-surface"
+                className="touch-btn w-full rounded-2xl border border-ts-purple bg-graphite-raised px-4 py-3 text-base font-bold text-ts-lime hover:bg-purple-surface"
               >
                 {t(locale, 'victory.replay')}
               </button>

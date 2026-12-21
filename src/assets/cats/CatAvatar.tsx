@@ -61,9 +61,9 @@ export const CatAvatar: React.FC<CatAvatarProps> = ({
             {/* Cool cyan-steel muzzle & tuxedo bib (zero white!) */}
             <path d="M50 55 C38 55 31 64 31 76 C37 82 43 84 50 84 C57 84 63 82 69 76 C69 64 62 55 50 55 Z" fill="#46C7D6" />
             <polygon points="44,82 50,76 56,82 50,86" fill="#9B5CFF" />
-            {/* Neon Lime sharp eyes */}
-            <ellipse cx="37" cy="50" rx="6" ry="5.5" fill="#AAFF00" />
-            <ellipse cx="63" cy="50" rx="6" ry="5.5" fill="#AAFF00" />
+            {/* Neon Cyan sharp eyes */}
+            <ellipse cx="37" cy="50" rx="6" ry="5.5" fill="#00F5FF" />
+            <ellipse cx="63" cy="50" rx="6" ry="5.5" fill="#00F5FF" />
             <ellipse cx="37" cy="50" rx="2.1" ry="4.4" fill="#080808" />
             <ellipse cx="63" cy="50" rx="2.1" ry="4.4" fill="#080808" />
             {/* Nose + smirk */}
@@ -82,13 +82,13 @@ export const CatAvatar: React.FC<CatAvatarProps> = ({
             <ellipse cx="50" cy="56" rx="32" ry="29" fill="#B87D4B" stroke="#6E442B" strokeWidth="2.4" />
             {/* Chocolate point mask */}
             <ellipse cx="50" cy="58" rx="22" ry="16" fill="#3B2217" opacity="0.92" />
-            {/* Sapphire Neon Cyan eyes */}
-            <ellipse cx="38" cy="53" rx="6.2" ry="5.6" fill="#00F5FF" />
-            <ellipse cx="62" cy="53" rx="6.2" ry="5.6" fill="#00F5FF" />
+            {/* Sapphire Neon Lime eyes */}
+            <ellipse cx="38" cy="53" rx="6.2" ry="5.6" fill="#AAFF00" />
+            <ellipse cx="62" cy="53" rx="6.2" ry="5.6" fill="#AAFF00" />
             <ellipse cx="38" cy="53" rx="2.1" ry="4.3" fill="#080808" />
             <ellipse cx="62" cy="53" rx="2.1" ry="4.3" fill="#080808" />
-            <circle cx="39.8" cy="51.2" r="1.4" fill="#52C8D4" />
-            <circle cx="63.8" cy="51.2" r="1.4" fill="#52C8D4" />
+            <circle cx="39.8" cy="51.2" r="1.4" fill="#8EC83E" />
+            <circle cx="63.8" cy="51.2" r="1.4" fill="#8EC83E" />
             {/* Nose + gentle mouth */}
             <polygon points="46,62 54,62 50,66" fill="#8C5432" />
             <path d="M44 68 Q50 72 56 68" fill="none" stroke="#B87D4B" strokeWidth="2.2" strokeLinecap="round" />
@@ -112,8 +112,8 @@ export const CatAvatar: React.FC<CatAvatarProps> = ({
             {/* Cute wide dark eyes */}
             <circle cx="38" cy="54" r="5.5" fill="#080808" />
             <circle cx="62" cy="54" r="5.5" fill="#080808" />
-            <circle cx="39.8" cy="52" r="2" fill="#52C8D4" />
-            <circle cx="63.8" cy="52" r="2" fill="#52C8D4" />
+            <circle cx="39.8" cy="52" r="2" fill="#8EC83E" />
+            <circle cx="63.8" cy="52" r="2" fill="#8EC83E" />
             {/* Nose + w smile */}
             <polygon points="46,61 54,61 50,65.5" fill="#D44882" />
             <path d="M43 68 Q46.5 73 50 68 Q53.5 73 57 68" fill="none" stroke="#2D190C" strokeWidth="2.4" strokeLinecap="round" />
@@ -149,17 +149,17 @@ export const CatAvatar: React.FC<CatAvatarProps> = ({
         return (
           <g>
             {/* Brand-accent Tourmaline Fold — distinctive folded ears! */}
-            <path d="M19 50 Q16 32 32 30 Q36 37 29 47 Z" fill="#5529A6" stroke="#00F5FF" strokeWidth="2" />
-            <path d="M81 50 Q84 32 68 30 Q64 37 71 47 Z" fill="#5529A6" stroke="#00F5FF" strokeWidth="2" />
+            <path d="M19 50 Q16 32 32 30 Q36 37 29 47 Z" fill="#5529A6" stroke="#AAFF00" strokeWidth="2" />
+            <path d="M81 50 Q84 32 68 30 Q64 37 71 47 Z" fill="#5529A6" stroke="#AAFF00" strokeWidth="2" />
             {/* Plump Electric Purple head */}
-            <ellipse cx="50" cy="57" rx="34" ry="27" fill="#9B5CFF" stroke="#00F5FF" strokeWidth="2.3" />
+            <ellipse cx="50" cy="57" rx="34" ry="27" fill="#9B5CFF" stroke="#AAFF00" strokeWidth="2.3" />
             {/* Tourmaline crystal forehead emblem */}
-            <polygon points="50,35 55,42 50,49 45,42" fill="#AAFF00" stroke="#080808" strokeWidth="1.4" />
-            {/* Bright Neon Cyan eyes */}
+            <polygon points="50,35 55,42 50,49 45,42" fill="#00F5FF" stroke="#080808" strokeWidth="1.4" />
+            {/* Bright Neon Lime eyes */}
             <circle cx="37" cy="55" r="5.8" fill="#080808" />
             <circle cx="63" cy="55" r="5.8" fill="#080808" />
-            <circle cx="37" cy="55" r="3.4" fill="#00F5FF" />
-            <circle cx="63" cy="55" r="3.4" fill="#00F5FF" />
+            <circle cx="37" cy="55" r="3.4" fill="#AAFF00" />
+            <circle cx="63" cy="55" r="3.4" fill="#AAFF00" />
             <circle cx="38.5" cy="53.4" r="1.2" fill="#080808" />
             <circle cx="64.5" cy="53.4" r="1.2" fill="#080808" />
             {/* Cute nose + joyful mouth */}
@@ -176,9 +176,9 @@ export const CatAvatar: React.FC<CatAvatarProps> = ({
     if (powerUp === 'zoomies_h') {
       return (
         <g aria-hidden="true">
-          <rect x="4" y="4" width="92" height="92" rx="22" fill="none" stroke="#00F5FF" strokeWidth="4" strokeDasharray="10 6" />
-          <polygon points="6,50 18,40 18,60" fill="#00F5FF" stroke="#080808" strokeWidth="1.5" />
-          <polygon points="94,50 82,40 82,60" fill="#00F5FF" stroke="#080808" strokeWidth="1.5" />
+          <rect x="4" y="4" width="92" height="92" rx="22" fill="none" stroke="#AAFF00" strokeWidth="4" strokeDasharray="10 6" />
+          <polygon points="6,50 18,40 18,60" fill="#AAFF00" stroke="#080808" strokeWidth="1.5" />
+          <polygon points="94,50 82,40 82,60" fill="#AAFF00" stroke="#080808" strokeWidth="1.5" />
         </g>
       );
     }
@@ -186,9 +186,9 @@ export const CatAvatar: React.FC<CatAvatarProps> = ({
     if (powerUp === 'zoomies_v') {
       return (
         <g aria-hidden="true">
-          <rect x="4" y="4" width="92" height="92" rx="22" fill="none" stroke="#00F5FF" strokeWidth="4" strokeDasharray="10 6" />
-          <polygon points="50,6 40,18 60,18" fill="#00F5FF" stroke="#080808" strokeWidth="1.5" />
-          <polygon points="50,94 40,82 60,82" fill="#00F5FF" stroke="#080808" strokeWidth="1.5" />
+          <rect x="4" y="4" width="92" height="92" rx="22" fill="none" stroke="#AAFF00" strokeWidth="4" strokeDasharray="10 6" />
+          <polygon points="50,6 40,18 60,18" fill="#AAFF00" stroke="#080808" strokeWidth="1.5" />
+          <polygon points="50,94 40,82 60,82" fill="#AAFF00" stroke="#080808" strokeWidth="1.5" />
         </g>
       );
     }
@@ -196,8 +196,8 @@ export const CatAvatar: React.FC<CatAvatarProps> = ({
     if (powerUp === 'yarn_bomb') {
       return (
         <g aria-hidden="true">
-          <circle cx="50" cy="50" r="45" fill="none" stroke="#AAFF00" strokeWidth="4.5" />
-          <circle cx="78" cy="20" r="14" fill="#AAFF00" stroke="#080808" strokeWidth="2.5" />
+          <circle cx="50" cy="50" r="45" fill="none" stroke="#00F5FF" strokeWidth="4.5" />
+          <circle cx="78" cy="20" r="14" fill="#00F5FF" stroke="#080808" strokeWidth="2.5" />
           <path d="M70 16 Q78 24 86 16 M70 24 Q78 16 86 24" stroke="#080808" strokeWidth="2" fill="none" />
         </g>
       );
@@ -206,10 +206,10 @@ export const CatAvatar: React.FC<CatAvatarProps> = ({
     // catnip_rainbow — prismatic Tourmaline orb
     return (
       <g aria-hidden="true">
-        <circle cx="50" cy="50" r="44" fill="#141414" stroke="#00F5FF" strokeWidth="4" />
+        <circle cx="50" cy="50" r="44" fill="#141414" stroke="#AAFF00" strokeWidth="4" />
         <circle cx="50" cy="50" r="36" fill="#251A3D" stroke="#9B5CFF" strokeWidth="3.5" strokeDasharray="8 5" />
-        <polygon points="50,18 59,41 82,50 59,59 50,82 41,59 18,50 41,41" fill="#AAFF00" stroke="#080808" strokeWidth="2" />
-        <polygon points="50,31 55,45 69,50 55,55 50,69 45,55 31,50 45,45" fill="#00F5FF" />
+        <polygon points="50,18 59,41 82,50 59,59 50,82 41,59 18,50 41,41" fill="#00F5FF" stroke="#080808" strokeWidth="2" />
+        <polygon points="50,31 55,45 69,50 55,55 50,69 45,55 31,50 45,45" fill="#AAFF00" />
       </g>
     );
   };

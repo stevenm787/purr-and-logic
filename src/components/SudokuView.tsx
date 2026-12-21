@@ -236,19 +236,19 @@ export const SudokuView: React.FC<SudokuViewProps> = ({
   const subGridCols = size === 4 ? 2 : 3;
 
   return (
-    <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-void text-ts-cyan">
+    <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-void text-ts-lime">
       {/* Compact Header */}
       <header className="flex shrink-0 items-center justify-between gap-2 border-b border-[#2D2740] bg-graphite px-3 py-2">
         <button
           type="button"
           onClick={onBackHome}
-          className="touch-btn rounded-xl border border-ts-purple/70 bg-graphite-raised px-4 text-sm font-bold text-ts-cyan hover:bg-purple-surface"
+          className="touch-btn rounded-xl border border-ts-purple/70 bg-graphite-raised px-4 text-sm font-bold text-ts-lime hover:bg-purple-surface"
         >
           ← {t(locale, 'common.back')}
         </button>
 
         <div className="flex flex-col items-center text-center">
-          <h1 className="text-base font-extrabold leading-tight text-ts-cyan sm:text-lg">
+          <h1 className="text-base font-extrabold leading-tight text-ts-lime sm:text-lg">
             {t(locale, 'common.level', { level: config.level })} •{' '}
             {t(locale, `sudoku.difficulty.${config.difficulty}` as const)}
           </h1>
@@ -272,14 +272,14 @@ export const SudokuView: React.FC<SudokuViewProps> = ({
             onClick={onToggleSound}
             aria-pressed={soundEnabled}
             aria-label={t(locale, soundEnabled ? 'common.sound_on' : 'common.sound_off')}
-            className="touch-btn rounded-xl border border-ts-purple/70 bg-graphite-raised px-3 text-sm font-bold text-ts-cyan"
+            className="touch-btn rounded-xl border border-ts-purple/70 bg-graphite-raised px-3 text-sm font-bold text-ts-lime"
           >
             {soundEnabled ? '♪' : '♪×'}
           </button>
           <button
             type="button"
             onClick={onToggleLocale}
-            className="touch-btn rounded-xl border border-ts-cyan/70 bg-cyan-surface px-3 text-xs font-extrabold text-ts-cyan"
+            className="touch-btn rounded-xl border border-ts-lime/70 bg-lime-surface px-3 text-xs font-extrabold text-ts-lime"
           >
             {locale.toUpperCase()}
           </button>
@@ -334,16 +334,16 @@ export const SudokuView: React.FC<SudokuViewProps> = ({
                 const thickBottom = (r + 1) % boxRows === 0 && r !== size - 1;
 
                 let bgClass = 'bg-graphite';
-                if (isHintTarget) bgClass = 'bg-[#21330A]';
+                if (isHintTarget) bgClass = 'bg-[#0E363E]';
                 else if (isSelected) bgClass = 'bg-purple-surface';
                 else if (showConflict) bgClass = 'bg-ts-conflict-bg';
-                else if (isMatchingDigit) bgClass = 'bg-cyan-surface';
+                else if (isMatchingDigit) bgClass = 'bg-lime-surface';
                 else if (isPeer) bgClass = 'bg-graphite-raised';
 
                 const textClass = showConflict
                   ? 'text-ts-conflict-fg'
                   : cell.isGiven
-                    ? 'text-ts-cyan'
+                    ? 'text-ts-lime'
                     : 'text-ts-lavender';
 
                 return (
@@ -363,8 +363,8 @@ export const SudokuView: React.FC<SudokuViewProps> = ({
                     className={`relative flex min-h-0 min-w-0 items-center justify-center border border-[#2D2740] transition-colors duration-100 ${bgClass} ${textClass} ${
                       thickRight ? 'border-r-[3px] border-r-ts-purple' : ''
                     } ${thickBottom ? 'border-b-[3px] border-b-ts-purple' : ''} ${
-                      isSelected ? 'ring-2 ring-inset ring-ts-cyan' : ''
-                    } ${isHintTarget ? 'ring-2 ring-inset ring-ts-lime' : ''}`}
+                      isSelected ? 'ring-2 ring-inset ring-ts-lime' : ''
+                    } ${isHintTarget ? 'ring-2 ring-inset ring-ts-cyan' : ''}`}
                   >
                     {cell.value !== null ? (
                       <span
@@ -380,7 +380,7 @@ export const SudokuView: React.FC<SudokuViewProps> = ({
                       </span>
                     ) : cell.notes.length > 0 ? (
                       <span
-                        className="grid h-full w-full place-items-center p-0.5 text-[10px] font-bold leading-none text-ts-cyan-muted sm:text-[11px]"
+                        className="grid h-full w-full place-items-center p-0.5 text-[10px] font-bold leading-none text-ts-lime-muted sm:text-[11px]"
                         style={{
                           gridTemplateColumns: `repeat(${subGridCols}, minmax(0, 1fr))`,
                         }}
@@ -418,7 +418,7 @@ export const SudokuView: React.FC<SudokuViewProps> = ({
               aria-live="polite"
               className={`rounded-2xl border px-3 py-2 text-xs font-bold leading-snug sm:text-sm ${
                 activeHint
-                  ? 'border-ts-lime bg-[#1B2A08] text-ts-lime'
+                  ? 'border-ts-cyan bg-cyan-surface text-ts-cyan'
                   : 'border-ts-conflict-fg bg-ts-conflict-bg text-ts-conflict-fg'
               }`}
             >
@@ -432,7 +432,7 @@ export const SudokuView: React.FC<SudokuViewProps> = ({
               type="button"
               onClick={handleUndo}
               disabled={history.length === 0}
-              className="touch-btn flex-col gap-0.5 rounded-xl border border-ts-purple/70 bg-graphite-raised px-1.5 text-[11px] font-bold text-ts-cyan disabled:opacity-40"
+              className="touch-btn flex-col gap-0.5 rounded-xl border border-ts-purple/70 bg-graphite-raised px-1.5 text-[11px] font-bold text-ts-lime disabled:opacity-40"
             >
               <span aria-hidden="true" className="text-base">↶</span>
               <span>{t(locale, 'sudoku.undo')}</span>
@@ -440,7 +440,7 @@ export const SudokuView: React.FC<SudokuViewProps> = ({
             <button
               type="button"
               onClick={handleErase}
-              className="touch-btn flex-col gap-0.5 rounded-xl border border-ts-purple/70 bg-graphite-raised px-1.5 text-[11px] font-bold text-ts-cyan"
+              className="touch-btn flex-col gap-0.5 rounded-xl border border-ts-purple/70 bg-graphite-raised px-1.5 text-[11px] font-bold text-ts-lime"
             >
               <span aria-hidden="true" className="text-base">⌫</span>
               <span>{t(locale, 'sudoku.erase')}</span>
@@ -454,7 +454,7 @@ export const SudokuView: React.FC<SudokuViewProps> = ({
               aria-pressed={notesMode}
               className={`touch-btn flex-col gap-0.5 rounded-xl border-2 px-1.5 text-[11px] font-bold ${
                 notesMode
-                  ? 'border-ts-cyan bg-cyan-surface text-ts-cyan'
+                  ? 'border-ts-lime bg-lime-surface text-ts-lime'
                   : 'border-ts-purple/70 bg-graphite-raised text-ts-lavender'
               }`}
             >
@@ -464,7 +464,7 @@ export const SudokuView: React.FC<SudokuViewProps> = ({
             <button
               type="button"
               onClick={handleFreeSmartHint}
-              className="touch-btn flex-col gap-0.5 rounded-xl border border-ts-lime/80 bg-[#1B2A08] px-1.5 text-[11px] font-bold text-ts-lime"
+              className="touch-btn flex-col gap-0.5 rounded-xl border border-ts-cyan/80 bg-cyan-surface px-1.5 text-[11px] font-bold text-ts-cyan"
             >
               <span aria-hidden="true" className="text-base">✦</span>
               <span>{t(locale, 'sudoku.hint')}</span>
@@ -494,8 +494,8 @@ export const SudokuView: React.FC<SudokuViewProps> = ({
                   onClick={() => handlePadPress(d)}
                   className={`touch-btn rounded-2xl border-2 text-2xl font-extrabold ${
                     isLocked
-                      ? 'border-ts-lime bg-ts-cyan text-void shadow-[0_0_16px_rgba(0,245,255,0.4)]'
-                      : 'border-ts-purple/80 bg-purple-surface text-ts-cyan hover:border-ts-cyan'
+                      ? 'border-ts-cyan bg-ts-lime text-void shadow-[0_0_16px_rgba(170,255,0,0.4)]'
+                      : 'border-ts-purple/80 bg-purple-surface text-ts-lime hover:border-ts-lime'
                   }`}
                 >
                   {d}
@@ -506,7 +506,7 @@ export const SudokuView: React.FC<SudokuViewProps> = ({
               <button
                 type="button"
                 onClick={handleRestart}
-                className="touch-btn rounded-2xl border border-[#2D2740] bg-graphite-raised px-1 text-[11px] font-bold leading-tight text-ts-cyan-muted hover:border-ts-purple"
+                className="touch-btn rounded-2xl border border-[#2D2740] bg-graphite-raised px-1 text-[11px] font-bold leading-tight text-ts-lime-muted hover:border-ts-purple"
               >
                 ↻ {t(locale, 'common.restart')}
               </button>
@@ -518,7 +518,7 @@ export const SudokuView: React.FC<SudokuViewProps> = ({
             <button
               type="button"
               onClick={handleUsePurrHint}
-              className="touch-btn w-full rounded-2xl border-2 border-void bg-ts-lime px-4 text-sm font-extrabold text-void hover:brightness-110"
+              className="touch-btn w-full rounded-2xl border-2 border-void bg-ts-cyan px-4 text-sm font-extrabold text-void hover:brightness-110"
             >
               ✦ {t(locale, 'sudoku.purr_fill', { count: savedPurrHints })}
             </button>
@@ -528,7 +528,7 @@ export const SudokuView: React.FC<SudokuViewProps> = ({
             <button
               type="button"
               onClick={handleRestart}
-              className="touch-btn w-full rounded-2xl border border-[#2D2740] bg-graphite-raised px-4 text-sm font-bold text-ts-cyan-muted hover:border-ts-purple"
+              className="touch-btn w-full rounded-2xl border border-[#2D2740] bg-graphite-raised px-4 text-sm font-bold text-ts-lime-muted hover:border-ts-purple"
             >
               ↻ {t(locale, 'common.restart')}
             </button>

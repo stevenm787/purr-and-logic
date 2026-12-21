@@ -17,11 +17,13 @@
   --ts-graphite-raised: #1e1c28;
   --ts-purple-surface: #251a3d;
   --ts-cyan-surface: #0b2a30;
+  --ts-lime-surface: #1b2a08;
   --ts-purple: #9b5cff;
   --ts-purple-bright: #ba8cff;
   --ts-cyan: #00f5ff;
   --ts-cyan-muted: #52c8d4;
   --ts-lime: #aaff00;
+  --ts-lime-muted: #8ec83e;
   --ts-conflict-bg: #2e1020;
   --ts-conflict-fg: #ff61a6;
   --ts-border: #2d2740;
@@ -60,7 +62,7 @@ body,
   width: 100%;
   min-height: 100dvh;
   background-color: var(--ts-void);
-  color: var(--ts-cyan);
+  color: var(--ts-lime);
   font-family: var(--font-sans);
   overscroll-behavior: none;
   -webkit-font-smoothing: antialiased;
@@ -73,7 +75,7 @@ body,
 dialog:modal {
   overscroll-behavior: contain;
   background-color: var(--ts-graphite);
-  color: var(--ts-cyan);
+  color: var(--ts-lime);
   border: 2px solid var(--ts-purple);
   border-radius: 24px;
   padding: 0;
@@ -96,7 +98,7 @@ dialog[open] {
 
 /* Tactile focus ring with >= 3:1 contrast */
 :where(button, a, [tabindex]):focus-visible {
-  outline: 3px solid var(--ts-lime);
+  outline: 3px solid var(--ts-cyan);
   outline-offset: 2px;
 }
 
